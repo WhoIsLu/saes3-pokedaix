@@ -18,7 +18,7 @@
 
 <?import javafx.geometry.Insets?>
 
-<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.ordonnancement.controller.MainViewController" stylesheets="@../css/style.css">
+<BorderPane xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.ordonnancement.controller.MainViewController" stylesheets="@../css/style.css">
 
 <!-- BARRE DE MENU -->
 <top>

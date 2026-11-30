@@ -1,21 +1,26 @@
+from pathlib import Path
+
 from lecture import lire_config, lire_csv, lire_json
 from Ordonnancement.FIFO import ordonancementFIFO
 from Ordonnancement.RoundRobin import ordonancementRoundRobin
 from ecriture import ecrire_resultats
 
-dossier_inputsT1 = "../Inputs/Test01/"
-dossier_outputs = "../Outputs/"
+dossier_inputs = "Inputs/"
+dossier_outputs = "Outputs/"
 
 #chemin vers config.txt
-config = lire_config(dossier_inputsT1 + "config.txt")
+config = lire_config(dossier_inputs + "config.txt")
 
-processus = lire_csv(dossier_inputsT1 + config["fichier_processus"])
+processus = lire_csv(dossier_inputs + config["fichier_processus"])
 # =  processus.csv (chemin vers le fichier de processus)
 
-ressources = lire_json(dossier_inputsT1 + config["fichier_ressources"])
+ressources = lire_json(dossier_inputs + config["fichier_ressources"])
 # =  ressources.json (chemin vers le fichier de ressources)
 
-energie = lire_csv(dossier_inputsT1 + config["energie"])
+fichier_energie = Path(dossier_inputs) / config["energie"]
+if not fichier_energie.is_file():
+    fichier_energie = Path(dossier_inputs) / Path(config["fichier_processus"]).parent / config["energie"]
+energie = lire_csv(fichier_energie)
 # =  energie.csv (chemin vers le fichier d'énergie)
 
 quantum = int(config["quantum"])
