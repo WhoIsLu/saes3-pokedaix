@@ -12,8 +12,17 @@ import javafx.stage.Stage;
 public class MainViewController {
 
 @FXML
-private void ouvrirConfiguration() {
-
+private void ouvrirConfiguration(ActionEvent event) {
+    try {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/iut/ordonnancement/fxml/ConfigurationView.fxml"));
+        Parent root = loader.load();
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.setScene(new Scene(root));
+        stage.setTitle("Configuration de l'ordonnanceur");
+        stage.show();
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
 }
 
 @FXML

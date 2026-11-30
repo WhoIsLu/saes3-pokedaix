@@ -17,7 +17,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.ordonnancement.controller.ConfigurationViewController">
 
 <!-- BARRE DE MENU -->
 <top>
@@ -76,19 +76,19 @@
 
                     <Label text="Processus CSV :" GridPane.columnIndex="0" GridPane.rowIndex="0" />
 
-                    <TextField fx:id="processusField" promptText="processus.csv" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                    <TextField fx:id="processusField" text="Test01/processus.csv" promptText="Test01/processus.csv" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
                     <Button onAction="#choisirProcessus" text="Parcourir" GridPane.columnIndex="2" GridPane.rowIndex="0" />
 
                     <Label text="Ressources JSON :" GridPane.columnIndex="0" GridPane.rowIndex="1" />
 
-                    <TextField fx:id="ressourcesField" promptText="ressources.json" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                    <TextField fx:id="ressourcesField" text="Test01/ressources.json" promptText="Test01/ressources.json" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
                     <Button onAction="#choisirRessources" text="Parcourir" GridPane.columnIndex="2" GridPane.rowIndex="1" />
 
                     <Label text="Énergie CSV :" GridPane.columnIndex="0" GridPane.rowIndex="2" />
 
-                    <TextField fx:id="energieField" promptText="energie.csv" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                    <TextField fx:id="energieField" text="Test01/energie.csv" promptText="Test01/energie.csv" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
                     <Button onAction="#choisirEnergie" text="Parcourir" GridPane.columnIndex="2" GridPane.rowIndex="2" />
                   <rowConstraints>
@@ -140,13 +140,13 @@
 
                     <Label text="Dossier de sortie :" GridPane.columnIndex="0" GridPane.rowIndex="0" />
 
-                    <TextField fx:id="sortieField" promptText="Outputs/Test1" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                    <TextField fx:id="sortieField" text="Outputs" promptText="Outputs" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
                     <Button onAction="#choisirDossierSortie" text="Parcourir" GridPane.columnIndex="2" GridPane.rowIndex="0" />
 
                     <Label text="Fichier métriques :" GridPane.columnIndex="0" GridPane.rowIndex="1" />
 
-                    <TextField fx:id="metriquesField" promptText="metriques.csv" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                    <TextField fx:id="metriquesField" text="metriques.csv" promptText="metriques.csv" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
                     <Button onAction="#choisirMetriques" text="Parcourir" GridPane.columnIndex="2" GridPane.rowIndex="1" />
                   <rowConstraints>
@@ -166,7 +166,7 @@
 
                     <Label text="Fichier config.txt :" />
 
-                    <TextField fx:id="configField" text="Inputs/Test1/config.txt" HBox.hgrow="ALWAYS" />
+                    <TextField fx:id="configField" text="../python/Inputs/config.txt" HBox.hgrow="ALWAYS" />
 
                     <Button onAction="#choisirConfiguration" text="Parcourir" />
 

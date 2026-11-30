@@ -22,7 +22,7 @@ public class OrdonnancementApp extends Application{
 			
 			Scene scene = new Scene(borderPane);
 			primaryStage.setScene(scene);
-			primaryStage.setTitle("Ordonnancement App v2");
+			primaryStage.setTitle("Ordonnancement App");
 			primaryStage.show();
 			
 		} catch (IOException e) {

@@ -1,7 +1,7 @@
 # Configuration de l'ordonnanceur
-fichier_processus = processus.csv
-fichier_ressources = ressources.json
-algorithmes = FIFO,RR,EDF
+fichier_processus = Test01/processus.csv
+fichier_ressources = Test01/ressources.json
+algorithmes = FIFO,RR
 
 # Fichiers de sortie pour FIFO
 fichier_global_FIFO = resultats_fifo_global.csv
@@ -22,4 +22,4 @@ fichier_metriques = metriques.csv
 energie = energie.csv
 
 # Paramètres
-quantum = 2 
+quantum = 2

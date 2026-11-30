@@ -1,6 +1,6 @@
 from Ordonnancement.Contraintes import contrainteRAM, contrainteEnergie
 
-def ordonancementFIFO(processus: list, ressources: dict, energie: list) -> list:
+def ordonancementFIFO(processus: list, ressources: dict, energie: list) -> tuple:
     # Tri initial de le liste : soumission croissante, priorité décroissante
     processus.sort(key=lambda x: (x["date_soumission"], -x["priorite"]))
     
@@ -49,7 +49,7 @@ def ordonancementFIFO(processus: list, ressources: dict, energie: list) -> list:
                     cpu_libre = cpu
                     # si on a un cpu de libre, pas besoin d'aller voir les suivants
                     break
-            # Si plus de CPU disponible à cet instant, on quit la boucle
+            # Si plus de CPU disponible à cet instant, on quite la boucle
             if not cpu_libre:
                 break  
             # Vérification si il reste assez de CPU et de RAM avant d'assigner le processus
