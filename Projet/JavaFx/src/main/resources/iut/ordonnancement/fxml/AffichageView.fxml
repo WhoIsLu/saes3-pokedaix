@@ -22,7 +22,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.ordonnancement.controller.AffichageViewController">
+<BorderPane stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.ordonnancement.controller.AffichageViewController">
 
 <!-- BARRE DE MENU -->
 <top>
@@ -77,7 +77,7 @@
 
             <ComboBox fx:id="algorithmeCombo" prefWidth="180" promptText="Choisir un algorithme" />
 
-            <Button text="Actualiser" />
+            <Button onAction="#actualiserProcessus" text="Actualiser" />
 
         </HBox>
 
