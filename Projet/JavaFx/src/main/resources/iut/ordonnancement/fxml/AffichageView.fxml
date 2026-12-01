@@ -137,8 +137,11 @@
                         <ComboBox fx:id="processusCombo" prefWidth="180" promptText="Tous les processus" />
 
                     </HBox>
-
-                    <Pane fx:id="ganttProcessusPane" styleClass="chart-container" VBox.vgrow="ALWAYS" />
+                  <ScrollPane prefHeight="496.0" prefWidth="622.0">
+                     <content>
+                        <Pane fx:id="ganttProcessusPane" prefHeight="400.0" prefWidth="620.0" />
+                     </content>
+                  </ScrollPane>
 
                 </VBox>
 

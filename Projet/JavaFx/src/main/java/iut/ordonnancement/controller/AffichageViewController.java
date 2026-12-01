@@ -8,12 +8,16 @@ import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.layout.Pane;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.util.List;
 
+import iut.ordonnancement.model.Processus;
 import iut.ordonnancement.model.ProcessusAffichage;
+import iut.ordonnancement.service.GanttProcessusService;
 
 public class AffichageViewController {
 
@@ -41,6 +45,14 @@ public class AffichageViewController {
     @FXML
     private ComboBox<String> algorithmeCombo;
 
+    @FXML
+    private Pane ganttProcessusPane;
+
+    @FXML
+    private ComboBox<String> processusCombo;
+
+    private final GanttProcessusService ganttService = new GanttProcessusService();
+
     private final ObservableList<ProcessusAffichage> listeProcessus = FXCollections.observableArrayList();
 
     private static final String DOSSIER_RESULTATS = "Projet/python/Outputs/";
@@ -59,6 +71,14 @@ public class AffichageViewController {
         algorithmeCombo.setValue("FIFO");
 
         chargerProcessus();
+
+        //Gantt
+        processusCombo.setItems(FXCollections.observableArrayList("Tous les processus","P1","P2","P3"));
+        processusCombo.setValue("Tous les processus");
+        processusCombo.setOnAction(event -> actualiserGantt());
+
+        actualiserGantt();
+
     }
 
     private void configurerColonnes() {
@@ -133,5 +153,26 @@ public class AffichageViewController {
     private void actualiserProcessus() {
         chargerProcessus();
     }
+
+    @FXML
+    private void actualiserGantt() {
+
+        String selection = processusCombo.getValue();
+
+        if (selection == null) {
+            return;
+        }
+
+        List<Processus> processusAffiches = listeProcessus.stream().filter(p -> selection.equals("Tous les processus") || p.getId().equals(selection)).map(p -> new Processus(
+            p.getId(),
+            p.getSoumission(),
+            p.getDebut(),
+            p.getFin(),
+            p.getRam()
+        )).toList();
+
+        ganttService.dessinerGantt(ganttProcessusPane, processusAffiches);
+    }
+
 
 }
