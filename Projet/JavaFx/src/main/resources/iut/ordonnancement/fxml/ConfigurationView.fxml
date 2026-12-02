@@ -9,12 +9,12 @@
 <?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.ordonnancement.controller.ConfigurationViewController">
@@ -64,7 +64,7 @@
             <!-- FICHIERS D'ENTREE -->
             <VBox spacing="15" styleClass="section-box">
 
-                <Label styleClass="section-title" text="1. Fichiers d'entrée" />
+                <Label styleClass="section-title" text="1. Fichiers d'entrée (dans Inputs/)" />
 
                 <GridPane hgap="12" vgap="15">
 
@@ -75,27 +75,16 @@
                     </columnConstraints>
 
                     <Label text="Processus CSV :" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-
-                    <TextField fx:id="processusField" text="Test01/processus.csv" promptText="Test01/processus.csv" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-
+                    <TextField fx:id="processusField" promptText="Test01/processus.csv" GridPane.columnIndex="1" GridPane.rowIndex="0" />
                     <Button onAction="#choisirProcessus" text="Parcourir" GridPane.columnIndex="2" GridPane.rowIndex="0" />
 
                     <Label text="Ressources JSON :" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-
-                    <TextField fx:id="ressourcesField" text="Test01/ressources.json" promptText="Test01/ressources.json" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-
+                    <TextField fx:id="ressourcesField" promptText="Test01/ressources.json" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                     <Button onAction="#choisirRessources" text="Parcourir" GridPane.columnIndex="2" GridPane.rowIndex="1" />
 
                     <Label text="Énergie CSV :" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-
-                    <TextField fx:id="energieField" text="Test01/energie.csv" promptText="Test01/energie.csv" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-
+                    <TextField fx:id="energieField" promptText="Test01/energie.csv" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                     <Button onAction="#choisirEnergie" text="Parcourir" GridPane.columnIndex="2" GridPane.rowIndex="2" />
-                  <rowConstraints>
-                     <RowConstraints />
-                     <RowConstraints />
-                     <RowConstraints />
-                  </rowConstraints>
 
                 </GridPane>
             </VBox>
@@ -107,9 +96,9 @@
 
                 <HBox spacing="30">
 
-                    <CheckBox fx:id="fifoCheck" selected="true" text="FIFO" />
+                    <CheckBox fx:id="fifoCheck" text="FIFO" />
 
-                    <CheckBox fx:id="rrCheck" selected="true" text="Round Robin" />
+                    <CheckBox fx:id="rrCheck" text="Round Robin" />
 
                 </HBox>
 
@@ -128,7 +117,7 @@
             <!-- FICHIERS DE SORTIE -->
             <VBox spacing="15" styleClass="section-box">
 
-                <Label styleClass="section-title" text="3. Fichiers de sortie" />
+                <Label styleClass="section-title" text="3. Fichiers de sortie (dans Outputs/)" />
 
                 <GridPane hgap="12" vgap="15">
 
@@ -138,40 +127,27 @@
                         <ColumnConstraints percentWidth="15" />
                     </columnConstraints>
 
-                    <Label text="Dossier de sortie :" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <Label text="FIFO - global :" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <TextField fx:id="globalFifoField" promptText="Test01/resultats_fifo_global.csv" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                    <Button onAction="#choisirGlobalFifo" text="Parcourir" GridPane.columnIndex="2" GridPane.rowIndex="0" />
 
-                    <TextField fx:id="sortieField" text="Outputs" promptText="Outputs" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                    <Label text="FIFO - allocations :" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <TextField fx:id="allocationsFifoField" promptText="Test01/resultats_fifo_allocations.csv" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                    <Button onAction="#choisirAllocationsFifo" text="Parcourir" GridPane.columnIndex="2" GridPane.rowIndex="1" />
 
-                    <Button onAction="#choisirDossierSortie" text="Parcourir" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                    <Label text="Round Robin - global :" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                    <TextField fx:id="globalRrField" promptText="Test01/resultats_roundrobin_global.csv" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                    <Button onAction="#choisirGlobalRr" text="Parcourir" GridPane.columnIndex="2" GridPane.rowIndex="2" />
 
-                    <Label text="Fichier métriques :" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <Label text="Round Robin - allocations :" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                    <TextField fx:id="allocationsRrField" promptText="Test01/resultats_roundrobin_allocations.csv" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                    <Button onAction="#choisirAllocationsRr" text="Parcourir" GridPane.columnIndex="2" GridPane.rowIndex="3" />
 
-                    <TextField fx:id="metriquesField" text="metriques.csv" promptText="metriques.csv" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-
-                    <Button onAction="#choisirMetriques" text="Parcourir" GridPane.columnIndex="2" GridPane.rowIndex="1" />
-                  <rowConstraints>
-                     <RowConstraints />
-                     <RowConstraints />
-                  </rowConstraints>
+                    <Label text="Métriques (dont énergie) :" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                    <TextField fx:id="metriquesField" promptText="Test01/metriques.csv" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                    <Button onAction="#choisirMetriques" text="Parcourir" GridPane.columnIndex="2" GridPane.rowIndex="4" />
 
                 </GridPane>
-            </VBox>
-
-            <!-- FICHIER DE CONFIGURATION -->
-            <VBox spacing="15" styleClass="section-box">
-
-                <Label styleClass="section-title" text="4. Configuration" />
-
-                <HBox alignment="CENTER_LEFT" spacing="12">
-
-                    <Label text="Fichier config.txt :" />
-
-                    <TextField fx:id="configField" text="../python/Inputs/config.txt" HBox.hgrow="ALWAYS" />
-
-                    <Button onAction="#choisirConfiguration" text="Parcourir" />
-
-                </HBox>
-
             </VBox>
 
             <!-- BOUTONS -->
@@ -179,12 +155,16 @@
 
                 <Button onAction="#enregistrerConfiguration" prefHeight="45" styleClass="main-button" text="Enregistrer la configuration" />
 
-                <Button onAction="#lancerPython" prefHeight="45" styleClass="launch-button" text="Lancer Python" />
+                <Button fx:id="lancerButton" onAction="#lancerPython" prefHeight="45" styleClass="launch-button" text="Lancer Python" />
+
+                <Button onAction="#ouvrirAffichage" prefHeight="45" styleClass="main-button" text="Voir les résultats" />
 
             </HBox>
 
             <!-- ETAT -->
-            <Label fx:id="statusLabel" styleClass="status-label" text="En attente de configuration..." />
+            <Label fx:id="statusLabel" styleClass="status-label" text="En attente de configuration..." wrapText="true" />
+
+            <TextArea fx:id="sortiePythonArea" editable="false" prefRowCount="10" promptText="Ce que le programme Python affiche apparaîtra ici." wrapText="true" />
 
         </VBox>
     </ScrollPane>
@@ -198,6 +178,5 @@
         </padding>
     </Label>
 </bottom>
-
 
 </BorderPane>
