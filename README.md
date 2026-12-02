@@ -54,7 +54,7 @@ Le suivi détaillé se fait dans le **Project Board** GitHub : une issue par use
 | Tâche | Responsable | État | Livrable |
 | :--- | :--- | :--- | :--- |
 | Diagramme de classes | Vincent, Lucie | En cours | [`bd/`](bd/) |
-| Dictionnaire de données | Anas | Fait | [`bd/`](bd/) |
+| Dictionnaire de données | Lucie | Fait | [`bd/`](bd/) |
 | Schéma relationnel | Lucie | Fait | [`bd/`](bd/) |
 
 **Site web** (rendu le 29/11)
