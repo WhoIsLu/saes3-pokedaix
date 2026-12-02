@@ -173,3 +173,7 @@ Chaque membre complète sa ligne à la fin du sprint. Le détail au jour le jour
 | Anas OUQUA | | |
 | Théo | | |
 | Vincent | | |
+
+## Evaluation des Sprints SAE - cf. EP
+
+![](https://docs.google.com/spreadsheets/d/e/2PACX-1vTc3HJJ9iSI4aa2I9a567wX1AUEmgGrQsPl7tHGSAJ_Z-lzWXwYhlhcVIhh5vCJxoxHXYKjSLetP6NS/pubchart?oid=1097914647&format=image)
