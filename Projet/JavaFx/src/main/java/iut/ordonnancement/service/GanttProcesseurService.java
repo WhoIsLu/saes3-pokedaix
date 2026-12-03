@@ -28,7 +28,7 @@ public class GanttProcesseurService {
             Color.web("#E15759"), Color.web("#76B7B2"), Color.web("#EDC948")
     };
 
-    public void dessinerGantt(Pane pane, List<Allocation> allocations, String processeurChoisi) {
+    public void dessinerGantt(Pane pane, List<Allocation> allocations, String processeurChoisi, int debut, int fin) {
         pane.getChildren().clear();
 
         if (allocations == null || allocations.isEmpty()) {
@@ -38,7 +38,6 @@ public class GanttProcesseurService {
 
         List<String> processeurs = new ArrayList<>();
         List<String> processus = new ArrayList<>();
-        int tempsMax = 0;
 
         for (Allocation a : allocations) {
             if (!processeurs.contains(a.getProcesseur())) {
@@ -47,9 +46,7 @@ public class GanttProcesseurService {
             if (!processus.contains(a.getIdProcessus())) {
                 processus.add(a.getIdProcessus());
             }
-            if (a.getDateFin() > tempsMax) {
-                tempsMax = a.getDateFin();
-            }
+
         }
         Collections.sort(processeurs);
 
@@ -58,8 +55,8 @@ public class GanttProcesseurService {
             processeurs.add(processeurChoisi);
         }
 
-        for (int t = 0; t <= tempsMax; t++) {
-            double x = MARGE_GAUCHE + t * LARGEUR_UNITE;
+        for (int t = debut; t <= fin; t++) {
+            double x = MARGE_GAUCHE + (t - debut) * LARGEUR_UNITE;
             pane.getChildren().add(new Text(x, 20, String.valueOf(t)));
         }
 
@@ -70,9 +67,12 @@ public class GanttProcesseurService {
             pane.getChildren().add(new Text(15, y + HAUTEUR_BARRE - 5, cpu));
 
             for (Allocation a : allocations) {
-                if (a.getProcesseur().equals(cpu)) {
-                    double x = MARGE_GAUCHE + a.getDateDebut() * LARGEUR_UNITE;
-                    double largeur = (a.getDateFin() - a.getDateDebut()) * LARGEUR_UNITE;
+                int debutVisible = Math.max(a.getDateDebut(), debut);
+                int finVisible = Math.min(a.getDateFin(), fin);
+
+                if (a.getProcesseur().equals(cpu) && debutVisible < finVisible) {
+                    double x = MARGE_GAUCHE + (debutVisible - debut) * LARGEUR_UNITE;
+                    double largeur = (finVisible - debutVisible) * LARGEUR_UNITE;
                     int numero = processus.indexOf(a.getIdProcessus());
                     Color couleur = COULEURS[numero % COULEURS.length];
 

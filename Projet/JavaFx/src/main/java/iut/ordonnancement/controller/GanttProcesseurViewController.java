@@ -10,6 +10,7 @@ import iut.ordonnancement.service.GanttProcesseurService;
 import iut.ordonnancement.service.LectureAllocations;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.Pane;
 
 /**
@@ -26,6 +27,10 @@ public class GanttProcesseurViewController {
     private Pane ganttProcesseurPane;
     @FXML
     private ComboBox<String> processeurCombo;
+    @FXML
+    private TextField debutFenetreField;
+    @FXML
+    private TextField finFenetreField;
 
     private GanttProcesseurService service = new GanttProcesseurService();
     private List<Allocation> allocations = new ArrayList<>();
@@ -33,6 +38,8 @@ public class GanttProcesseurViewController {
     @FXML
     private void initialize() {
         processeurCombo.setOnAction(e -> dessiner());
+        debutFenetreField.setOnAction(e -> dessiner());
+        finFenetreField.setOnAction(e -> dessiner());
     }
 
     public void afficher(String algo) {
@@ -67,11 +74,41 @@ public class GanttProcesseurViewController {
     }
 
     private void dessiner() {
-    String choix = processeurCombo.getValue();
-    String processeur = null;
-    if (choix != null && !choix.equals(TOUS)) {
-        processeur = choix;
+        String choix = processeurCombo.getValue();
+        String processeur = null;
+        if (choix != null && !choix.equals(TOUS)) {
+            processeur = choix;
+        }
+
+        int debut = lireEntier(debutFenetreField, 0);
+        int fin = lireEntier(finFenetreField, tempsMax());
+        if (fin <= debut) {
+            debut = 0;
+            fin = tempsMax();
+        }
+
+        service.dessinerGantt(ganttProcesseurPane, allocations, processeur, debut, fin);
     }
-    service.dessinerGantt(ganttProcesseurPane, allocations, processeur);
-}
+
+    private int tempsMax() {
+        int max = 0;
+        for (Allocation a : allocations) {
+            if (a.getDateFin() > max) {
+                max = a.getDateFin();
+            }
+        }
+        return max;
+    }
+
+    private int lireEntier(TextField champ, int valeurParDefaut) {
+        String texte = champ.getText().trim();
+        if (texte.isEmpty()) {
+            return valeurParDefaut;
+        }
+        try {
+            return Integer.parseInt(texte);
+        } catch (NumberFormatException e) {
+            return valeurParDefaut;
+        }
+    }
 }
