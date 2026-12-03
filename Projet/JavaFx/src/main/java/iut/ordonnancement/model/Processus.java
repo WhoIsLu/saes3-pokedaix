@@ -22,7 +22,7 @@ public class Processus {
         this.ramNecessaire = ramNecessaire;
     }
 
-    public String getId() {
+    public String getIdProcessus() {
         return id;
     }
 
@@ -40,6 +40,10 @@ public class Processus {
 
     public int getRamNecessaire() {
         return ramNecessaire;
+    }
+
+    public int getDuree(){
+        return dateFin-dateDebut;
     }
 
 

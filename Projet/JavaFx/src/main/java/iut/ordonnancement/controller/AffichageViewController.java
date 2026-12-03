@@ -16,31 +16,30 @@ import java.io.IOException;
 import java.util.List;
 
 import iut.ordonnancement.model.Processus;
-import iut.ordonnancement.model.ProcessusAffichage;
 import iut.ordonnancement.service.GanttProcessusService;
 
 public class AffichageViewController {
 
     @FXML
-    private TableView<ProcessusAffichage> processusTable;
+    private TableView<Processus> processusTable;
 
     @FXML
-    private TableColumn<ProcessusAffichage, String> idColumn;
+    private TableColumn<Processus, String> idColumn;
 
     @FXML
-    private TableColumn<ProcessusAffichage, Integer> soumissionColumn;
+    private TableColumn<Processus, Integer> soumissionColumn;
 
     @FXML
-    private TableColumn<ProcessusAffichage, Integer> debutColumn;
+    private TableColumn<Processus, Integer> debutColumn;
 
     @FXML
-    private TableColumn<ProcessusAffichage, Integer> finColumn;
+    private TableColumn<Processus, Integer> finColumn;
 
     @FXML
-    private TableColumn<ProcessusAffichage, Integer> ramColumn;
+    private TableColumn<Processus, Integer> ramColumn;
 
     @FXML
-    private TableColumn<ProcessusAffichage, Integer> dureeColumn;
+    private TableColumn<Processus, Integer> dureeColumn;
 
     @FXML
     private ComboBox<String> algorithmeCombo;
@@ -53,7 +52,7 @@ public class AffichageViewController {
 
     private final GanttProcessusService ganttService = new GanttProcessusService();
 
-    private final ObservableList<ProcessusAffichage> listeProcessus = FXCollections.observableArrayList();
+    private final ObservableList<Processus> listeProcessus = FXCollections.observableArrayList();
 
     private static final String DOSSIER_RESULTATS = "Projet/python/Outputs/";
 
@@ -84,19 +83,19 @@ public class AffichageViewController {
     private void configurerColonnes() {
 
         idColumn.setCellValueFactory(data ->
-                new SimpleStringProperty(data.getValue().getId()));
+                new SimpleStringProperty(data.getValue().getIdProcessus()));
 
         soumissionColumn.setCellValueFactory(data ->
-                new SimpleIntegerProperty(data.getValue().getSoumission()).asObject());
+                new SimpleIntegerProperty(data.getValue().getDateSoumission()).asObject());
 
         debutColumn.setCellValueFactory(data ->
-                new SimpleIntegerProperty(data.getValue().getDebut()).asObject());
+                new SimpleIntegerProperty(data.getValue().getDateDebut()).asObject());
 
         finColumn.setCellValueFactory(data ->
-                new SimpleIntegerProperty(data.getValue().getFin()).asObject());
+                new SimpleIntegerProperty(data.getValue().getDateFin()).asObject());
 
         ramColumn.setCellValueFactory(data ->
-                new SimpleIntegerProperty(data.getValue().getRam()).asObject());
+                new SimpleIntegerProperty(data.getValue().getRamNecessaire()).asObject());
 
         dureeColumn.setCellValueFactory(data ->
                 new SimpleIntegerProperty(data.getValue().getDuree()).asObject());
@@ -137,9 +136,7 @@ public class AffichageViewController {
                 int fin = Integer.parseInt(valeurs[3]);
                 int ram = Integer.parseInt(valeurs[4]);
 
-                int duree = fin - debut;
-
-                listeProcessus.add(new ProcessusAffichage(id,soumission,debut,fin,ram,duree));
+                listeProcessus.add(new Processus(id,soumission,debut,fin,ram));
             }
 
         } catch (IOException e) {
@@ -163,12 +160,12 @@ public class AffichageViewController {
             return;
         }
 
-        List<Processus> processusAffiches = listeProcessus.stream().filter(p -> selection.equals("Tous les processus") || p.getId().equals(selection)).map(p -> new Processus(
-            p.getId(),
-            p.getSoumission(),
-            p.getDebut(),
-            p.getFin(),
-            p.getRam()
+        List<Processus> processusAffiches = listeProcessus.stream().filter(p -> selection.equals("Tous les processus") || p.getIdProcessus().equals(selection)).map(p -> new Processus(
+            p.getIdProcessus(),
+            p.getDateSoumission(),
+            p.getDateDebut(),
+            p.getDateFin(),
+            p.getRamNecessaire()
         )).toList();
 
         ganttService.dessinerGantt(ganttProcessusPane, processusAffiches);

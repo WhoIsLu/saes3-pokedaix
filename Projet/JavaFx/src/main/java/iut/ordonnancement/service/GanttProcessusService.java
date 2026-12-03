@@ -43,7 +43,7 @@ public class GanttProcessusService {
                         double y = 45 + ligne * ESPACEMENT;
 
                         // Nom du processus
-                        Text nom = new Text(15,y + HAUTEUR_BARRE - 5,p.getId());
+                        Text nom = new Text(15,y + HAUTEUR_BARRE - 5,p.getIdProcessus());
 
                         pane.getChildren().add(nom);
 
