@@ -2,12 +2,14 @@ package iut.ordonnancement.controller;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 
 import iut.ordonnancement.model.Allocation;
 import iut.ordonnancement.service.GanttProcesseurService;
 import iut.ordonnancement.service.LectureAllocations;
 import javafx.fxml.FXML;
+import javafx.scene.control.ComboBox;
 import javafx.scene.layout.Pane;
 
 /**
@@ -18,11 +20,20 @@ import javafx.scene.layout.Pane;
 public class GanttProcesseurViewController {
 
     private static final String DOSSIER = "../python/Outputs/";
+    private static final String TOUS = "Tous les processeurs";
 
     @FXML
     private Pane ganttProcesseurPane;
+    @FXML
+    private ComboBox<String> processeurCombo;
 
     private GanttProcesseurService service = new GanttProcesseurService();
+    private List<Allocation> allocations = new ArrayList<>();
+
+    @FXML
+    private void initialize() {
+        processeurCombo.setOnAction(e -> dessiner());
+    }
 
     public void afficher(String algo) {
         String nom = algo.toLowerCase();
@@ -33,10 +44,34 @@ public class GanttProcesseurViewController {
         Path fichier = Path.of(DOSSIER + "resultats_" + nom + "_allocations.csv");
 
         try {
-            List<Allocation> allocations = LectureAllocations.lireAllocations(fichier);
-            service.dessinerGantt(ganttProcesseurPane, allocations);
+            allocations = LectureAllocations.lireAllocations(fichier);
         } catch (IOException e) {
+            allocations = new ArrayList<>();
             System.out.println("Fichier introuvable : " + fichier);
         }
+
+        remplirProcesseurs();
+        dessiner();
     }
+
+    private void remplirProcesseurs() {
+        processeurCombo.getItems().clear();
+        processeurCombo.getItems().add(TOUS);
+
+        for (Allocation a : allocations) {
+            if (!processeurCombo.getItems().contains(a.getProcesseur())) {
+                processeurCombo.getItems().add(a.getProcesseur());
+            }
+        }
+        processeurCombo.setValue(TOUS);
+    }
+
+    private void dessiner() {
+    String choix = processeurCombo.getValue();
+    String processeur = null;
+    if (choix != null && !choix.equals(TOUS)) {
+        processeur = choix;
+    }
+    service.dessinerGantt(ganttProcesseurPane, allocations, processeur);
+}
 }

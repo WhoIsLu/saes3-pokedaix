@@ -24,11 +24,11 @@ public class GanttProcesseurService {
     private static final double MARGE_GAUCHE = 70;
 
     private static final Color[] COULEURS = {
-        Color.web("#4E79A7"), Color.web("#F28E2B"), Color.web("#59A14F"),
-        Color.web("#E15759"), Color.web("#76B7B2"), Color.web("#EDC948")
+            Color.web("#4E79A7"), Color.web("#F28E2B"), Color.web("#59A14F"),
+            Color.web("#E15759"), Color.web("#76B7B2"), Color.web("#EDC948")
     };
 
-    public void dessinerGantt(Pane pane, List<Allocation> allocations) {
+    public void dessinerGantt(Pane pane, List<Allocation> allocations, String processeurChoisi) {
         pane.getChildren().clear();
 
         if (allocations == null || allocations.isEmpty()) {
@@ -52,6 +52,11 @@ public class GanttProcesseurService {
             }
         }
         Collections.sort(processeurs);
+
+        if (processeurChoisi != null) {
+            processeurs.clear();
+            processeurs.add(processeurChoisi);
+        }
 
         for (int t = 0; t <= tempsMax; t++) {
             double x = MARGE_GAUCHE + t * LARGEUR_UNITE;
