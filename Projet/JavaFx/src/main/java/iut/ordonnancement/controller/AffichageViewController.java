@@ -111,9 +111,11 @@ public class AffichageViewController {
 
         if (algorithme == null) {
             return;
+        } else if (algorithme.equals("Round Robin")){
+            algorithme="roundrobin";
         }
 
-        String fichier = DOSSIER_RESULTATS + "resultats_" + algorithme.toLowerCase() + "_global.csv";
+        String fichier = DOSSIER_RESULTATS + "resultats_" + algorithme.toLowerCase().trim() + "_global.csv";
 
         try (BufferedReader lecteur = new BufferedReader(new FileReader(fichier))) {
 
@@ -149,6 +151,7 @@ public class AffichageViewController {
     @FXML
     private void actualiserProcessus() {
         chargerProcessus();
+        actualiserGantt();
     }
 
     @FXML
