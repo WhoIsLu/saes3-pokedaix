@@ -24,7 +24,6 @@
 
 <BorderPane stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.ordonnancement.controller.AffichageViewController">
 
-<!-- BARRE DE MENU -->
 <top>
     <MenuBar>
         <menus>
@@ -55,99 +54,33 @@
     </MenuBar>
 </top>
 
-<!-- CONTENU PRINCIPAL -->
 <center>
     <VBox spacing="20">
-
         <padding>
             <Insets bottom="25" left="30" right="30" top="25" />
         </padding>
 
-        <!-- TITRE -->
         <VBox alignment="CENTER" spacing="8">
-
             <Label styleClass="main-title" text="RÉSULTATS DE L'ORDONNANCEMENT" />
-
         </VBox>
 
-        <!-- SELECTION ALGORITHME -->
         <HBox alignment="CENTER_LEFT" spacing="15">
-
             <Label text="Algorithme :" />
-
-            <ComboBox fx:id="algorithmeCombo" prefWidth="180" promptText="Choisir un algorithme" />
-
+            <ComboBox fx:id="algorithmeCombo" prefWidth="180"
+                      promptText="Choisir un algorithme" />
             <Button onAction="#actualiserProcessus" text="Actualiser" />
-
         </HBox>
 
-        <!-- ONGLETS -->
         <TabPane VBox.vgrow="ALWAYS">
 
-            <!-- ONGLET PROCESSUS -->
             <Tab closable="false" text="Processus">
-
-                <VBox spacing="15">
-
-                    <padding>
-                        <Insets bottom="15" left="15" right="15" top="15" />
-                    </padding>
-
-                    <Label styleClass="section-title" text="Liste des processus" />
-
-                    <TableView fx:id="processusTable" VBox.vgrow="ALWAYS">
-
-                        <columns>
-
-                            <TableColumn fx:id="idColumn" prefWidth="110" text="Identifiant" />
-
-                            <TableColumn fx:id="soumissionColumn" prefWidth="110" text="Soumission" />
-
-                            <TableColumn fx:id="debutColumn" prefWidth="100" text="Début" />
-
-                            <TableColumn fx:id="finColumn" prefWidth="100" text="Fin" />
-
-                            <TableColumn fx:id="ramColumn" prefWidth="100" text="RAM" />
-
-                            <TableColumn fx:id="dureeColumn" prefWidth="100" text="Durée" />
-
-                        </columns>
-
-                    </TableView>
-
-                </VBox>
-
+                <fx:include fx:id="processusTab" source="ProcessusTab.fxml" />
             </Tab>
 
-            <!-- ONGLET GANTT PROCESSUS -->
             <Tab closable="false" text="Gantt par processus">
-
-                <VBox spacing="15">
-
-                    <padding>
-                        <Insets bottom="15" left="15" right="15" top="15" />
-                    </padding>
-
-                    <Label styleClass="section-title" text="Diagramme de Gantt par processus" />
-
-                    <HBox alignment="CENTER_LEFT" spacing="15">
-
-                        <Label text="Processus :" />
-
-                        <ComboBox fx:id="processusCombo" prefWidth="180" promptText="Tous les processus" />
-
-                    </HBox>
-                  <ScrollPane prefHeight="496.0" prefWidth="622.0">
-                     <content>
-                        <Pane fx:id="ganttProcessusPane" prefHeight="400.0" prefWidth="620.0" />
-                     </content>
-                  </ScrollPane>
-
-                </VBox>
-
+                <fx:include fx:id="ganttProcessusTab" source="GanttProcessusTab.fxml" />
             </Tab>
 
-            <!-- ONGLET GANTT PROCESSEURS -->
             <Tab closable="false" text="Gantt par processeur">
 
                 <VBox spacing="15">
@@ -180,7 +113,6 @@
 
             </Tab>
 
-            <!-- ONGLET METRIQUES -->
             <Tab closable="false" text="Métriques">
 
                 <ScrollPane fitToWidth="true">
@@ -267,7 +199,6 @@
 
             </Tab>
 
-            <!-- ONGLET ENERGIE -->
             <Tab closable="false" text="Énergie">
 
                 <VBox spacing="15">
@@ -289,7 +220,6 @@
     </VBox>
 </center>
 
-<!-- PIED DE PAGE -->
 <bottom>
     <Label styleClass="footer" text="SAÉ S3.01 - Visualisation des résultats" BorderPane.alignment="CENTER">
 
