@@ -1,13 +1,26 @@
 from Ordonnancement.Contraintes import contrainteRAM, contrainteEnergie
 
 def ordonancementFIFO(processus: list, ressources: dict, energie: list) -> tuple:
+    """
+     Implémentation de l'algorithme FIFO (First In First Out)
+
+     :param processus: liste de dictionnaires représentant les processus
+     :param ressources: dictionnaire représentant les ressources disponibles
+     :param energie: liste de dictionnaires représentant l'énergie disponible à chaque instant
+
+     :return: (liste des processus terminés, historique des allocations)
+    """
+
     # Tri initial de le liste : soumission croissante, priorité décroissante
     processus.sort(key=lambda x: (x["date_soumission"], -x["priorite"]))
     
     # Préparation des listes et copies de processus
     file_attente = []
     termines = []
- 
+
+    # Historique des allocations
+    historique_allocations = []
+
     # Suivi des processeurs : {"CPU1": None, "CPU2": None}
     cpus = {}
     for cpu in ressources["processeur"]:
@@ -69,6 +82,12 @@ def ordonancementFIFO(processus: list, ressources: dict, energie: list) -> tuple
                 if p["temps_restant"] == 0:
                     p["date_fin"] = t
                     termines.append(p)
+                    # Ajout de l'allocation à l'historique
+                    historique_allocations.append({
+                        "id_processus": p["id_processus"], "processeur": cpu,
+                        "date_debut": p["date_debut"], "date_fin": t,
+                        "ram_necessaire": p["ram_necessaire"]
+                    })
                     cpus[cpu] = None
 
-    return termines
+    return termines, historique_allocations

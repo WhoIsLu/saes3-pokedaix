@@ -31,3 +31,9 @@ __pycache__/
 
 #le target
 target/
+
+#serveur MariaDB portable (trop lourd pour le dépôt)
+bd/mariadb/
+
+#dépendances Composer
+vendor/
