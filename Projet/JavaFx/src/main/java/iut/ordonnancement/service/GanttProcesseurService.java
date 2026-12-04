@@ -28,6 +28,15 @@ public class GanttProcesseurService {
             Color.web("#E15759"), Color.web("#76B7B2"), Color.web("#EDC948")
     };
 
+    /**
+     * Dessine le Gantt par processeur.
+     *
+     * @param pane             la zone de dessin
+     * @param allocations      la liste des allocations
+     * @param processeurChoisi le processeur à afficher (null pour tous)
+     * @param debut            le début de la fenêtre
+     * @param fin              la fin de la fenêtre
+     */
     public void dessinerGantt(Pane pane, List<Allocation> allocations, String processeurChoisi, int debut, int fin) {
         pane.getChildren().clear();
 
@@ -49,6 +58,7 @@ public class GanttProcesseurService {
 
         }
         Collections.sort(processeurs);
+        Collections.sort(processus);
 
         if (processeurChoisi != null) {
             processeurs.clear();

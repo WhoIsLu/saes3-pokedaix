@@ -42,6 +42,11 @@ public class GanttProcesseurViewController {
         finFenetreField.setOnAction(e -> dessiner());
     }
 
+    /**
+     * Affiche le Gantt de l'algorithme choisi.
+     *
+     * @param algo l'algorithme (FIFO ou RR)
+     */
     public void afficher(String algo) {
         String nom = algo.toLowerCase();
         if (algo.equals("RR")) {
