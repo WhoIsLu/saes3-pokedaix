@@ -44,6 +44,9 @@ public class AffichageViewController {
     @FXML
     private Pane comparaisonPane;
 
+    @FXML
+    private GanttProcesseurViewController ganttProcesseurVueController;
+
     private Map<String, Metriques> metriques = new HashMap<>();
 
     private final static Path FICHIER_METRIQUES = Path.of("../python/Outputs/metriques.csv");
@@ -52,6 +55,7 @@ public class AffichageViewController {
     private void initialize() {
         algorithmeCombo.getItems().addAll("FIFO", "RR");
         algorithmeCombo.setOnAction(e -> {
+            ganttProcesseurVueController.afficher(algorithmeCombo.getValue());
             afficherMetriques();
             afficherComparaison();
         });

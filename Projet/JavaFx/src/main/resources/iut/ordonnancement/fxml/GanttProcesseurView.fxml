@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="15" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="iut.ordonnancement.controller.GanttProcesseurViewController">
+
+    <padding>
+        <Insets bottom="15" left="15" right="15" top="15" />
+    </padding>
+
+    <Label styleClass="section-title" text="Diagramme de Gantt par processeur" />
+
+    <HBox alignment="CENTER_LEFT" spacing="15">
+        <Label text="Processeur :" />
+        <ComboBox fx:id="processeurCombo" prefWidth="180" promptText="Tous les processeurs" />
+        <Label text="Début de la fenêtre :" />
+        <TextField fx:id="debutFenetreField" prefWidth="70" promptText="0" />
+        <Label text="Fin :" />
+        <TextField fx:id="finFenetreField" prefWidth="70" promptText="20" />
+    </HBox>
+
+    <Pane fx:id="ganttProcesseurPane" styleClass="chart-container" VBox.vgrow="ALWAYS" />
+
+</VBox>
