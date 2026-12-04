@@ -10,7 +10,7 @@ import java.util.Map;
 
 /**
  * Contenu du fichier config.txt lu par le programme Python.
- * Chaque ligne est de la forme "cle = valeur", les lignes commençant par # sont des commentaires.
+ * Chaque ligne est de la forme "cle = valeur".
  * Les fichiers d'entrée sont relatifs à python/Inputs, ceux de sortie à python/Outputs.
  */
 public class Configuration {
@@ -27,23 +27,37 @@ public class Configuration {
     public static final String ALLOCATIONS_RR = "fichier_allocations_RoundRobin";
     public static final String METRIQUES = "fichier_metriques";
 
-    /** Les paramètres, dans l'ordre du fichier. */
+    /** Les valeurs de la configuration. */
     private final Map<String, String> valeurs = new LinkedHashMap<>();
 
+    /** Retourne la valeur associée à une clé, ou une chaîne vide si la clé n'existe pas. 
+     * @param cle la clé a rechercher
+     * @return la valeur associée à la clé, ou une chaîne vide si la clé n'existe pas
+    */
     public String get(String cle) {
         return valeurs.getOrDefault(cle, "");
     }
 
+    /** Définit la valeur associée à une clé.
+     * @param cle la clé
+     * @param valeur la valeur
+     */
     public void set(String cle, String valeur) {
         valeurs.put(cle, valeur);
     }
 
-    /** Lit un fichier config.txt (configuration vide si le fichier n'existe pas). */
+    /** Lit un fichier config.txt (configuration vide si le fichier n'existe pas).
+     * @param fichier le fichier à lire
+     * @return la configuration lue
+     */
     public static Configuration lire(Path fichier) throws IOException {
         Configuration config = new Configuration();
         if (Files.exists(fichier)) {
+            // lit le fichier ligne par ligne
             for (String ligne : Files.readAllLines(fichier)) {
+                // sépare la ligne en deux morceaux autour du premier signe "="
                 String[] morceaux = ligne.split("=", 2);
+                // si la ligne n'est pas un commentaire et a été séparé en 2, on ajoute le couple clé valeur à la configuration
                 if (!ligne.trim().startsWith("#") && morceaux.length == 2) {
                     config.set(morceaux[0].trim(), morceaux[1].trim());
                 }
@@ -52,7 +66,10 @@ public class Configuration {
         return config;
     }
 
-    /** Écrit la configuration dans un fichier config.txt (le fichier est remplacé). */
+    /** Écrit la configuration dans un fichier config.txt (le fichier est remplacé). 
+     * @param fichier le fichier à écrire
+     * @throws IOException si le fichier ne peut pas être écrit
+    */
     public void ecrire(Path fichier) throws IOException {
         List<String> lignes = new ArrayList<>();
         valeurs.forEach((cle, valeur) -> lignes.add(cle + " = " + valeur));
