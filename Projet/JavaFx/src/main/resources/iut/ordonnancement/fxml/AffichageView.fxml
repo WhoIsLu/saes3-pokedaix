@@ -180,104 +180,14 @@
             <!-- ONGLET METRIQUES -->
             <Tab closable="false" text="Métriques">
 
-                <ScrollPane fitToWidth="true">
-
-                    <VBox spacing="20">
-
-                        <padding>
-                            <Insets bottom="20" left="20" right="20" top="20" />
-                        </padding>
-
-                        <Label styleClass="section-title" text="Métriques globales" />
-
-                        <GridPane hgap="20" vgap="20">
-
-                            <columnConstraints>
-                                <ColumnConstraints percentWidth="50" />
-                                <ColumnConstraints percentWidth="50" />
-                            </columnConstraints>
-
-                            <VBox styleClass="metric-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
-
-                                <Label text="Temps d'attente moyen" />
-
-                                <Label fx:id="attenteLabel" styleClass="metric-value" text="--" />
-
-                            </VBox>
-
-                            <VBox styleClass="metric-card" GridPane.columnIndex="1" GridPane.rowIndex="0">
-
-                                <Label text="Temps de réponse moyen" />
-
-                                <Label fx:id="reponseLabel" styleClass="metric-value" text="--" />
-
-                            </VBox>
-
-                            <VBox styleClass="metric-card" GridPane.columnIndex="0" GridPane.rowIndex="1">
-
-                                <Label text="Makespan" />
-
-                                <Label fx:id="makespanLabel" styleClass="metric-value" text="--" />
-
-                            </VBox>
-
-                            <VBox styleClass="metric-card" GridPane.columnIndex="1" GridPane.rowIndex="1">
-
-                                <Label text="Énergie consommée" />
-
-                                <Label fx:id="energieConsommeeLabel" styleClass="metric-value" text="--" />
-
-                            </VBox>
-
-                            <VBox styleClass="metric-card" GridPane.columnIndex="0" GridPane.rowIndex="2">
-
-                                <Label text="Énergie disponible" />
-
-                                <Label fx:id="energieDisponibleLabel" styleClass="metric-value" text="--" />
-
-                            </VBox>
-
-                            <VBox styleClass="metric-card" GridPane.columnIndex="1" GridPane.rowIndex="2">
-
-                                <Label text="Taux d'utilisation énergétique" />
-
-                                <Label fx:id="tauxUtilisationLabel" styleClass="metric-value" text="--" />
-
-                            </VBox>
-                        <rowConstraints>
-                           <RowConstraints />
-                           <RowConstraints />
-                           <RowConstraints />
-                        </rowConstraints>
-
-                        </GridPane>
-
-                        <Separator />
-
-                        <Label styleClass="section-title" text="Comparaison des algorithmes" />
-
-                        <Pane fx:id="comparaisonPane" prefHeight="300" styleClass="chart-container" />
-
-                    </VBox>
-
-                </ScrollPane>
+                <fx:include fx:id="metriquesView" source="MetriquesView.fxml" />
 
             </Tab>
 
             <!-- ONGLET ENERGIE -->
             <Tab closable="false" text="Énergie">
 
-                <VBox spacing="15">
-
-                    <padding>
-                        <Insets bottom="15" left="15" right="15" top="15" />
-                    </padding>
-
-                    <Label styleClass="section-title" text="Évolution de l'énergie" />
-
-                    <Pane fx:id="energiePane" styleClass="chart-container" VBox.vgrow="ALWAYS" />
-
-                </VBox>
+                <fx:include fx:id="energieView" source="EnergieView.fxml" />
 
             </Tab>
 
