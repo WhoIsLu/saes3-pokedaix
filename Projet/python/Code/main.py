@@ -36,7 +36,7 @@ for algo in config["algorithmes"]:
     #rajouter un strip si pb pour rr
 
     if algo == "FIFO":
-        resultat = ordonancementFIFO(processus, ressources, energie)
+        resultat, historique = ordonancementFIFO(processus, ressources, energie)
         nom_sortie = "FIFO"
     elif algo == "RR":
 
