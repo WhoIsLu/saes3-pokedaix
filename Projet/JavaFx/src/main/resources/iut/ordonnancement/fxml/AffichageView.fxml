@@ -65,6 +65,12 @@
 
         <TabPane VBox.vgrow="ALWAYS">
 
+            <!-- ONGLET LISTE DES PROCESSUS -->
+            <Tab closable="false" text="Liste des processus">
+                <fx:include fx:id="listeProcessusVue" source="ListeProcessusView.fxml" />
+            </Tab>
+
+            <!-- ONGLET PROCESSUS -->
             <Tab closable="false" text="Processus">
                 <fx:include fx:id="processusTab" source="ProcessusTab.fxml" />
             </Tab>
