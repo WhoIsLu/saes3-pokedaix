@@ -1,48 +1,25 @@
 package iut.ordonnancement.controller;
 
+import iut.ordonnancement.service.Navigation;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.Node;
+
 import javafx.scene.control.Alert;
-import javafx.stage.Stage;
+import javafx.scene.layout.BorderPane;
 
 public class MainViewController {
 
+    @FXML 
+    private BorderPane rootPane;
+
     @FXML
     private void ouvrirConfiguration(ActionEvent event) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/iut/ordonnancement/fxml/ConfigurationView.fxml"));
-            Parent root = loader.load();
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(root));
-            stage.setTitle("Configuration de l'ordonnanceur");
-            stage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        Navigation.naviguer(rootPane,"/iut/ordonnancement/fxml/ConfigurationView.fxml","Configuration de l'ordonnanceur");
     }
 
     @FXML
     private void ouvrirAffichage(ActionEvent event) {
-        try {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/iut/ordonnancement/fxml/AffichageView.fxml"));
-                Parent root = loader.load();
-
-                Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-
-                Scene scene = new Scene(root);
-
-                stage.setScene(scene);
-                stage.setTitle("Configuration de l'ordonnanceur");
-
-                stage.show();
-
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
+        Navigation.naviguer(rootPane,"/iut/ordonnancement/fxml/AffichageView.fxml","Affichage de l'ordonnanceur");
     }
 
     @FXML
@@ -66,6 +43,4 @@ public class MainViewController {
 
         alert.showAndWait();
     }
-
-
 }

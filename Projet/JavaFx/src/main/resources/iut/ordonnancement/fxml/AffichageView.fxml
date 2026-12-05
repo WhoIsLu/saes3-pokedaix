@@ -7,22 +7,15 @@
 <?import javafx.scene.control.Menu?>
 <?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.MenuItem?>
-<?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.ordonnancement.controller.AffichageViewController">
+<BorderPane fx:id="rootPane" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.ordonnancement.controller.AffichageViewController">
 
 <top>
     <MenuBar>
@@ -30,23 +23,23 @@
 
             <Menu text="Fichier">
                 <items>
-                    <MenuItem text="Accueil" />
+                    <MenuItem onAction="#ouvrirAccueil" text="Accueil" />
 
-                    <MenuItem text="Configuration" />
+                    <MenuItem onAction="#ouvrirConfiguration" text="Configuration" />
 
-                    <MenuItem text="Quitter" />
+                    <MenuItem onAction="#quitterApplication" text="Quitter" />
                 </items>
             </Menu>
 
             <Menu text="Affichage">
                 <items>
-                    <MenuItem text="Actualiser" />
+                    <MenuItem onAction="#actualiserProcessus" text="Actualiser" />
                 </items>
             </Menu>
 
             <Menu text="Aide">
                 <items>
-                    <MenuItem text="À propos" />
+                    <MenuItem onAction="#afficherAPropos" text="À propos" />
                 </items>
             </Menu>
 
@@ -66,8 +59,7 @@
 
         <HBox alignment="CENTER_LEFT" spacing="15">
             <Label text="Algorithme :" />
-            <ComboBox fx:id="algorithmeCombo" prefWidth="180"
-                      promptText="Choisir un algorithme" />
+            <ComboBox fx:id="algorithmeCombo" prefWidth="180" promptText="Choisir un algorithme" />
             <Button onAction="#actualiserProcessus" text="Actualiser" />
         </HBox>
 
