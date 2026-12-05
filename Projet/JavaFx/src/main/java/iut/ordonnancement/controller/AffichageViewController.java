@@ -1,8 +1,7 @@
 package iut.ordonnancement.controller;
 
-import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.scene.control.ComboBox;
+import javafx.scene.control.*;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -35,15 +34,6 @@ public class AffichageViewController {
 
         //on donne la combo à l'onglet Métriques
         metriquesViewController.setAlgorithmeCombo(algorithmeCombo);
-    
-        algorithmeCombo.setItems(FXCollections.observableArrayList("FIFO", "Round Robin"));
-        algorithmeCombo.setValue("FIFO");
-        algorithmeCombo.setOnAction(e -> {
-            chargerProcessus();
-            rafraichirOnglets();
-        });
-        chargerProcessus();
-        rafraichirOnglets();
     }
 
     /** Pousse la liste courante vers les composants enfants. */
@@ -58,7 +48,7 @@ public class AffichageViewController {
         String algorithme = algorithmeCombo.getValue();
         if (algorithme == null) {
             return;
-        } else if (algorithme.equals("Round Robin")) {
+        } else if (algorithme.equals("RR")) {
             algorithme = "roundrobin";
         }
 
