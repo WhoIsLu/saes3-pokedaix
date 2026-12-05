@@ -1,17 +1,11 @@
 package iut.ordonnancement.model;
 
-/**
- * Un passage d'un processus sur un processeur, tel qu'il apparaît dans le
- * fichier resultats_<algo>_allocations.csv.
- * 
- * @author Anas OUQUA
- */
 public class Allocation {
 
-    private final String idProcessus;
-    private final int dateDebut;
-    private final int dateFin;
-    private final String processeur;
+    private String idProcessus;
+    private int dateDebut;
+    private int dateFin;
+    private String processeur;
 
     public Allocation(String idProcessus, int dateDebut, int dateFin, String processeur) {
         this.idProcessus = idProcessus;
@@ -35,5 +29,4 @@ public class Allocation {
     public String getProcesseur() {
         return processeur;
     }
-
 }

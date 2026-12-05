@@ -17,10 +17,8 @@ processus = lire_csv(dossier_inputs + config["fichier_processus"])
 ressources = lire_json(dossier_inputs + config["fichier_ressources"])
 # =  ressources.json (chemin vers le fichier de ressources)
 
-fichier_energie = Path(dossier_inputs) / config["energie"]
-if not fichier_energie.is_file():
-    fichier_energie = Path(dossier_inputs) / Path(config["fichier_processus"]).parent / config["energie"]
-energie = lire_csv(fichier_energie)
+energie = lire_csv(dossier_inputs + config["energie"])
+
 # =  energie.csv (chemin vers le fichier d'énergie)
 
 quantum = int(config["quantum"])
@@ -32,12 +30,13 @@ fichier_metriques = dossier_outputs + config["fichier_metriques"]
 open(fichier_metriques, "w").close() #clean le fichier si existe, sinon le créer
 
 for algo in config["algorithmes"]:
-    historique = []
-    #rajouter un strip si pb pour rr
+    historique = None;
+    
 
     if algo == "FIFO":
         resultat, historique = ordonancementFIFO(processus, ressources, energie)
         nom_sortie = "FIFO"
+
     elif algo == "RR":
 
         #comme rr renvoie termines, historique alloues
