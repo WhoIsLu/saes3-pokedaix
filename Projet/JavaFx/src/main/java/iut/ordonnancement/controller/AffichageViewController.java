@@ -19,7 +19,7 @@ public class AffichageViewController {
 
     private final List<Processus> listeProcessus = new ArrayList<>();
 
-    private static final String DOSSIER_RESULTATS = "Projet/python/Outputs/";
+    private static final String DOSSIER_RESULTATS = "../python/Outputs/";
 
     //controllers des onglets 
     @FXML
