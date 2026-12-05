@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="15" xmlns="http://javafx.com/javafx/26"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="iut.ordonnancement.controller.ProcessusTabController">
+
+    <padding>
+        <Insets bottom="15" left="15" right="15" top="15" />
+    </padding>
+
+    <Label styleClass="section-title" text="Liste des processus" />
+
+    <TableView fx:id="processusTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="idColumn"         prefWidth="110" text="Identifiant" />
+            <TableColumn fx:id="soumissionColumn" prefWidth="110" text="Soumission" />
+            <TableColumn fx:id="debutColumn"      prefWidth="100" text="Début" />
+            <TableColumn fx:id="finColumn"        prefWidth="100" text="Fin" />
+            <TableColumn fx:id="ramColumn"        prefWidth="100" text="RAM" />
+            <TableColumn fx:id="dureeColumn"      prefWidth="100" text="Durée" />
+        </columns>
+    </TableView>
+
+</VBox>
