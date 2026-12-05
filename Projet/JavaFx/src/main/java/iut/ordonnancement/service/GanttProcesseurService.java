@@ -92,6 +92,7 @@ public class GanttProcesseurService {
         }
     }
 
+    /** Ajoute un rectangle et le nom du processus dans le Pane. */
     private void ajouterRectangle(Pane pane, double x, double y, double largeur, Color couleur, String texte) {
         Rectangle rectangle = new Rectangle(x, y, largeur, HAUTEUR_BARRE);
         rectangle.setFill(couleur);

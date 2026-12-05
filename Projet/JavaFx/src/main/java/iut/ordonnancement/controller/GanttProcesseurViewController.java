@@ -66,6 +66,7 @@ public class GanttProcesseurViewController {
         dessiner();
     }
 
+    /** Remplit la liste des processeurs avec "Tous" et chaque CPU. */
     private void remplirProcesseurs() {
         processeurCombo.getItems().clear();
         processeurCombo.getItems().add(TOUS);
@@ -78,6 +79,7 @@ public class GanttProcesseurViewController {
         processeurCombo.setValue(TOUS);
     }
 
+    /** Redessine le Gantt avec le processeur et la fenêtre choisis. */
     private void dessiner() {
         String choix = processeurCombo.getValue();
         String processeur = null;
@@ -95,6 +97,7 @@ public class GanttProcesseurViewController {
         service.dessinerGantt(ganttProcesseurPane, allocations, processeur, debut, fin);
     }
 
+    /** @return la date de fin la plus grande parmi les allocations */
     private int tempsMax() {
         int max = 0;
         for (Allocation a : allocations) {
@@ -105,6 +108,13 @@ public class GanttProcesseurViewController {
         return max;
     }
 
+    /**
+     * Lit un nombre dans un champ de texte.
+     *
+     * @param champ           le champ à lire
+     * @param valeurParDefaut la valeur si le champ est vide ou invalide
+     * @return le nombre lu
+     */
     private int lireEntier(TextField champ, int valeurParDefaut) {
         String texte = champ.getText().trim();
         if (texte.isEmpty()) {
