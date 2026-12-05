@@ -75,33 +75,7 @@
 
             <Tab closable="false" text="Gantt par processeur">
 
-                <VBox spacing="15">
-
-                    <padding>
-                        <Insets bottom="15" left="15" right="15" top="15" />
-                    </padding>
-
-                    <Label styleClass="section-title" text="Diagramme de Gantt par processeur" />
-
-                    <HBox alignment="CENTER_LEFT" spacing="15">
-
-                        <Label text="Processeur :" />
-
-                        <ComboBox fx:id="processeurCombo" prefWidth="180" promptText="Tous les processeurs" />
-
-                        <Label text="Début de la fenêtre :" />
-
-                        <TextField fx:id="debutFenetreField" prefWidth="70" promptText="0" />
-
-                        <Label text="Fin :" />
-
-                        <TextField fx:id="finFenetreField" prefWidth="70" promptText="20" />
-
-                    </HBox>
-
-                    <Pane fx:id="ganttProcesseurPane" styleClass="chart-container" VBox.vgrow="ALWAYS" />
-
-                </VBox>
+                <fx:include fx:id="ganttProcesseurVue" source="GanttProcesseurView.fxml" />
 
             </Tab>
 

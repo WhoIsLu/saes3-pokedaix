@@ -26,20 +26,23 @@ public class AffichageViewController {
 
     private static final String DOSSIER_RESULTATS = "../python/Outputs/";
 
-    //controllers des onglets 
+    // controllers des onglets
     @FXML
     private MetriquesViewController metriquesViewController;
     @FXML
-    private ProcessusTabController       processusTabController;
+    private ProcessusTabController processusTabController;
     @FXML
-    private GanttProcessusTabController  ganttProcessusTabController;
+    private GanttProcessusTabController ganttProcessusTabController;
+    @FXML
+    private GanttProcesseurViewController ganttProcesseurVueController;
 
     @FXML
     private void initialize() {
         algorithmeCombo.getItems().addAll("FIFO", "RR");
 
-        //on donne la combo à l'onglet Métriques
+        // on donne la combo à l'onglet Métriques
         metriquesViewController.setAlgorithmeCombo(algorithmeCombo);
+        algorithmeCombo.valueProperty().addListener((obs, ancien, nouveau) -> ganttProcesseurVueController.afficher(nouveau));
     }
 
     /** Pousse la liste courante vers les composants enfants. */
@@ -66,7 +69,8 @@ public class AffichageViewController {
             String ligne;
             while ((ligne = lecteur.readLine()) != null) {
                 String[] valeurs = ligne.split(",");
-                if (valeurs.length < 5) continue;
+                if (valeurs.length < 5)
+                    continue;
 
                 listeProcessus.add(new Processus(
                         valeurs[0],
@@ -89,12 +93,13 @@ public class AffichageViewController {
 
     @FXML
     private void ouvrirAccueil() {
-        Navigation.naviguer(rootPane,"/iut/ordonnancement/fxml/MainView.fxml","Configuration de l'ordonnanceur");
+        Navigation.naviguer(rootPane, "/iut/ordonnancement/fxml/MainView.fxml", "Configuration de l'ordonnanceur");
     }
 
     @FXML
     private void ouvrirConfiguration(ActionEvent event) {
-        Navigation.naviguer(rootPane,"/iut/ordonnancement/fxml/ConfigurationView.fxml","Configuration de l'ordonnanceur");
+        Navigation.naviguer(rootPane, "/iut/ordonnancement/fxml/ConfigurationView.fxml",
+                "Configuration de l'ordonnanceur");
     }
 
     @FXML
@@ -110,9 +115,8 @@ public class AffichageViewController {
         alert.setHeaderText("Visualisation des ordonnancements");
 
         alert.setContentText(
-            "Application développée dans le cadre de la SAÉ S3.01.\n\n"
-            + "Algorithmes : FIFO et Round Robin."
-        );
+                "Application développée dans le cadre de la SAÉ S3.01.\n\n"
+                        + "Algorithmes : FIFO et Round Robin.");
 
         alert.showAndWait();
     }
