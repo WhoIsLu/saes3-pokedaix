@@ -25,7 +25,7 @@ public class AffichageViewController {
 
     private final List<Processus> listeProcessus = new ArrayList<>();
 
-    private final String DOSSIER_RESULTATS = Configuration.getDossierPython() + "/Outputs/";
+    private final String DOSSIER_RESULTATS = Configuration.getDossierOutputs() + "/";
 
     // controllers des onglets
     @FXML
@@ -38,7 +38,18 @@ public class AffichageViewController {
     private GanttProcesseurViewController ganttProcesseurVueController;
 
     @FXML
+    private ComboBox<String> testCombo;
+
+    @FXML
     private void initialize() {
+        // choix du test : on recharge la page pour que tous les onglets relisent le bon dossier
+        testCombo.getItems().setAll(Configuration.listerTests());
+        testCombo.setValue(Configuration.getTest());
+        testCombo.setOnAction(e -> {
+            Configuration.setTest(testCombo.getValue());
+            Navigation.naviguer(rootPane, "/iut/ordonnancement/fxml/AffichageView.fxml", "Résultats de l'ordonnancement");
+        });
+
         algorithmeCombo.getItems().addAll("FIFO", "RR");
 
         // on donne la combo à l'onglet Métriques

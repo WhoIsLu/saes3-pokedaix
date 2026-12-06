@@ -58,6 +58,8 @@
         </VBox>
 
         <HBox alignment="CENTER_LEFT" spacing="15">
+            <Label text="Test :" />
+            <ComboBox fx:id="testCombo" prefWidth="120" />
             <Label text="Algorithme :" />
             <ComboBox fx:id="algorithmeCombo" prefWidth="180" promptText="Choisir un algorithme" />
             <Button onAction="#actualiserProcessus" text="Actualiser" />
