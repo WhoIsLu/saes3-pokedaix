@@ -1,0 +1,191 @@
+MariaDB [pokedaix]> source C:/Users/anaso/OneDrive/Documents/DocGit/saes3-pokedaix-1/bd/pokedaix_creation.sql
+--------------
+DROP TABLE VenteBoutique
+--------------
+
+ERROR 1051 (42S02): Unknown table 'pokedaix.venteboutique'
+--------------
+DROP TABLE Inventaire
+--------------
+
+ERROR 1051 (42S02): Unknown table 'pokedaix.inventaire'
+--------------
+DROP TABLE Reception
+--------------
+
+ERROR 1051 (42S02): Unknown table 'pokedaix.reception'
+--------------
+DROP TABLE Fournisseur
+--------------
+
+ERROR 1051 (42S02): Unknown table 'pokedaix.fournisseur'
+--------------
+DROP TABLE Employe
+--------------
+
+ERROR 1051 (42S02): Unknown table 'pokedaix.employe'
+--------------
+DROP TABLE PhotoAvis
+--------------
+
+ERROR 1051 (42S02): Unknown table 'pokedaix.photoavis'
+--------------
+DROP TABLE Avis
+--------------
+
+ERROR 1051 (42S02): Unknown table 'pokedaix.avis'
+--------------
+DROP TABLE Reglement
+--------------
+
+ERROR 1051 (42S02): Unknown table 'pokedaix.reglement'
+--------------
+DROP TABLE LigneCommande
+--------------
+
+ERROR 1051 (42S02): Unknown table 'pokedaix.lignecommande'
+--------------
+DROP TABLE Commande
+--------------
+
+ERROR 1051 (42S02): Unknown table 'pokedaix.commande'
+--------------
+DROP TABLE ModeLivraison
+--------------
+
+ERROR 1051 (42S02): Unknown table 'pokedaix.modelivraison'
+--------------
+DROP TABLE Favoris
+--------------
+
+ERROR 1051 (42S02): Unknown table 'pokedaix.favoris'
+--------------
+DROP TABLE CarteBancaire
+--------------
+
+ERROR 1051 (42S02): Unknown table 'pokedaix.cartebancaire'
+--------------
+DROP TABLE Adresse
+--------------
+
+ERROR 1051 (42S02): Unknown table 'pokedaix.adresse'
+--------------
+DROP TABLE Client
+--------------
+
+ERROR 1051 (42S02): Unknown table 'pokedaix.client'
+--------------
+DROP TABLE Composer
+--------------
+
+ERROR 1051 (42S02): Unknown table 'pokedaix.composer'
+--------------
+DROP TABLE Apparenter
+--------------
+
+ERROR 1051 (42S02): Unknown table 'pokedaix.apparenter'
+--------------
+DROP TABLE Regrouper
+--------------
+
+ERROR 1051 (42S02): Unknown table 'pokedaix.regrouper'
+--------------
+DROP TABLE Photo
+--------------
+
+ERROR 1051 (42S02): Unknown table 'pokedaix.photo'
+--------------
+DROP TABLE Declinaison
+--------------
+
+ERROR 1051 (42S02): Unknown table 'pokedaix.declinaison'
+--------------
+DROP TABLE ProduitDerive
+--------------
+
+ERROR 1051 (42S02): Unknown table 'pokedaix.produitderive'
+--------------
+DROP TABLE Carte
+--------------
+
+ERROR 1051 (42S02): Unknown table 'pokedaix.carte'
+--------------
+DROP TABLE Produit
+--------------
+
+ERROR 1051 (42S02): Unknown table 'pokedaix.produit'
+--------------
+DROP TABLE Regroupement
+--------------
+
+ERROR 1051 (42S02): Unknown table 'pokedaix.regroupement'
+--------------
+DROP TABLE Categorie
+--------------
+
+ERROR 1051 (42S02): Unknown table 'pokedaix.categorie'
+--------------
+DROP TABLE Marque
+--------------
+
+ERROR 1051 (42S02): Unknown table 'pokedaix.marque'
+--------------
+DROP TABLE Licence
+--------------
+
+ERROR 1051 (42S02): Unknown table 'pokedaix.licence'
+Query OK, 0 rows affected, 1 warning (0.050 sec)
+
+Query OK, 0 rows affected, 1 warning (0.013 sec)
+
+Query OK, 0 rows affected, 1 warning (0.014 sec)
+
+Query OK, 0 rows affected, 1 warning (0.013 sec)
+
+Query OK, 0 rows affected, 1 warning (0.028 sec)
+
+Query OK, 0 rows affected, 1 warning (0.024 sec)
+
+Query OK, 0 rows affected, 1 warning (0.011 sec)
+
+Query OK, 0 rows affected, 1 warning (0.017 sec)
+
+Query OK, 0 rows affected, 1 warning (0.013 sec)
+
+Query OK, 0 rows affected, 1 warning (0.015 sec)
+
+Query OK, 0 rows affected, 1 warning (0.015 sec)
+
+Query OK, 0 rows affected, 1 warning (0.015 sec)
+
+Query OK, 0 rows affected, 1 warning (0.017 sec)
+
+Query OK, 0 rows affected, 1 warning (0.018 sec)
+
+Query OK, 0 rows affected, 1 warning (0.018 sec)
+
+Query OK, 0 rows affected, 1 warning (0.015 sec)
+
+Query OK, 0 rows affected, 1 warning (0.014 sec)
+
+Query OK, 0 rows affected, 1 warning (0.019 sec)
+
+Query OK, 0 rows affected, 1 warning (0.012 sec)
+
+Query OK, 0 rows affected, 1 warning (0.014 sec)
+
+Query OK, 0 rows affected, 1 warning (0.015 sec)
+
+Query OK, 0 rows affected, 1 warning (0.011 sec)
+
+Query OK, 0 rows affected, 1 warning (0.014 sec)
+
+Query OK, 0 rows affected, 1 warning (0.010 sec)
+
+Query OK, 0 rows affected, 1 warning (0.014 sec)
+
+Query OK, 0 rows affected, 1 warning (0.017 sec)
+
+Query OK, 0 rows affected, 1 warning (0.023 sec)
+
+MariaDB [pokedaix]> notee
