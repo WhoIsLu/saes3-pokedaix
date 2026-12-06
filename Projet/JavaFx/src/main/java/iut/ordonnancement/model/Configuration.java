@@ -15,7 +15,33 @@ import java.util.Map;
  */
 public class Configuration {
 
-    // Clés attendues par le programme Python (voir python/Code/main.py)
+    //Dossier du programme Python utilisé par toute l'application.
+    private static Path dossierPython;
+
+    /** retourne le chemin du dossier python utilisé par l'application. 
+     * @return le dossier python utilisé par l'application 
+     */
+    public static Path getDossierPython() {
+        return dossierPython;
+    }
+
+    /** Modifie le chemin du dossier python utilisé par l'application.
+     * @param dossier le dossier python choisi par l'utilisateur 
+     */
+    public static void setDossierPython(Path dossier) {
+        dossierPython = dossier;
+    }
+
+    /**
+     * Vérifie qu'un dossier est bien le dossier python du projet.
+     * @param dossier le dossier à vérifier
+     * @return true s'il contient Code/main.py
+     */
+    public static boolean estDossierPython(Path dossier) {
+        return Files.exists(dossier.resolve("Code/main.py"));
+    }
+
+    // Clés attendues par le programme Python
     public static final String PROCESSUS = "fichier_processus";
     public static final String RESSOURCES = "fichier_ressources";
     public static final String ENERGIE = "energie";

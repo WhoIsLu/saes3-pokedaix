@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import iut.ordonnancement.model.Allocation;
+import iut.ordonnancement.model.Configuration;
 import iut.ordonnancement.service.GanttProcesseurService;
 import iut.ordonnancement.service.LectureAllocations;
 import javafx.fxml.FXML;
@@ -20,7 +21,7 @@ import javafx.scene.layout.Pane;
  */
 public class GanttProcesseurViewController {
 
-    private static final String DOSSIER = "../python/Outputs/";
+    private final String DOSSIER = Configuration.getDossierPython() + "/Outputs/";
     private static final String TOUS = "Tous les processeurs";
 
     @FXML

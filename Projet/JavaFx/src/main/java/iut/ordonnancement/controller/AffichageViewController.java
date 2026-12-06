@@ -11,6 +11,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import iut.ordonnancement.model.Configuration;
 import iut.ordonnancement.model.Processus;
 import iut.ordonnancement.service.Navigation;
 
@@ -24,7 +25,7 @@ public class AffichageViewController {
 
     private final List<Processus> listeProcessus = new ArrayList<>();
 
-    private static final String DOSSIER_RESULTATS = "../python/Outputs/";
+    private final String DOSSIER_RESULTATS = Configuration.getDossierPython() + "/Outputs/";
 
     // controllers des onglets
     @FXML
