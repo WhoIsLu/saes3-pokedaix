@@ -11,7 +11,7 @@ import java.util.Map;
 /**
  * Contenu du fichier config.txt lu par le programme Python.
  * Chaque ligne est de la forme "cle = valeur".
- * Les fichiers d'entrée sont relatifs à python/Inputs, ceux de sortie à python/Outputs.
+ * Les fichiers d'entrée sont relatifs à python/Inputs/TestXX, ceux de sortie à python/Outputs/TestXX.
  */
 public class Configuration {
 
@@ -30,6 +30,51 @@ public class Configuration {
      */
     public static void setDossierPython(Path dossier) {
         dossierPython = dossier;
+    }
+
+    // Test courant (sous-dossier de Inputs/ et Outputs/), partagé par toutes les pages.
+    private static String test = "Test01";
+
+    /** retourne le test courant utilisé par l'application.
+     * @return le test courant (ex : "Test01")
+     */
+    public static String getTest() {
+        return test;
+    }
+
+    /** Modifie le test courant utilisé par l'application.
+     * @param nouveauTest le test choisi par l'utilisateur (ex : "Test02")
+     */
+    public static void setTest(String nouveauTest) {
+        test = nouveauTest;
+    }
+
+    /** retourne le dossier d'entrée du test courant.
+     * @return le dossier python/Inputs/TestXX
+     */
+    public static Path getDossierInputs() {
+        return dossierPython.resolve("Inputs").resolve(test);
+    }
+
+    /** retourne le dossier de sortie du test courant.
+     * @return le dossier python/Outputs/TestXX
+     */
+    public static Path getDossierOutputs() {
+        return dossierPython.resolve("Outputs").resolve(test);
+    }
+
+    /** retourne la liste des tests disponibles (sous-dossiers de python/Inputs).
+     * @return les noms des tests, triés (ex : ["Test01", "Test02", "Test03"])
+     */
+    public static List<String> listerTests() {
+        List<String> tests = new ArrayList<>();
+        try (var dossiers = Files.list(dossierPython.resolve("Inputs"))) {
+            dossiers.filter(Files::isDirectory).forEach(d -> tests.add(d.getFileName().toString()));
+        } catch (IOException e) {
+            tests.add(test);
+        }
+        tests.sort(null);
+        return tests;
     }
 
     /**

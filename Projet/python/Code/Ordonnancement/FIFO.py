@@ -4,8 +4,8 @@ def ordonancementFIFO(processus: list, ressources: dict, energie: list) -> tuple
     """
      Implémentation de l'algorithme FIFO (First In First Out)
 
-     Si l'énergie baisse, les processus en trop sont mis en pause (en commençant par le
-     dernier lancé) et repassent en tête de file avec leur temps restant.
+     Si l'énergie baisse, les processus en trop sont mis en pause
+     et repassent en tête de file avec leur temps restant.
      Si l'énergie ne permet plus jamais d'allumer un processeur, l'algorithme s'arrête
      et les processus non terminés sont signalés.
 

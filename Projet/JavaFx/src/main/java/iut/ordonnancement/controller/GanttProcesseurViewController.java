@@ -21,7 +21,7 @@ import javafx.scene.layout.Pane;
  */
 public class GanttProcesseurViewController {
 
-    private final String DOSSIER = Configuration.getDossierPython() + "/Outputs/";
+    private final String DOSSIER = Configuration.getDossierOutputs() + "/";
     private static final String TOUS = "Tous les processeurs";
 
     @FXML
