@@ -4,33 +4,33 @@
 -- =====================================================================
 
 -- Suppression des tables (ordre inverse de la création)
-DROP TABLE VenteBoutique;
-DROP TABLE Inventaire;
-DROP TABLE Reception;
-DROP TABLE Fournisseur;
-DROP TABLE Employe;
-DROP TABLE PhotoAvis;
-DROP TABLE Avis;
-DROP TABLE Reglement;
-DROP TABLE LigneCommande;
-DROP TABLE Commande;
-DROP TABLE ModeLivraison;
-DROP TABLE Favoris;
-DROP TABLE CarteBancaire;
-DROP TABLE Adresse;
-DROP TABLE Client;
-DROP TABLE Composer;
-DROP TABLE Apparenter;
-DROP TABLE Regrouper;
-DROP TABLE Photo;
-DROP TABLE Declinaison;
-DROP TABLE ProduitDerive;
-DROP TABLE Carte;
-DROP TABLE Produit;
-DROP TABLE Regroupement;
-DROP TABLE Categorie;
-DROP TABLE Marque;
-DROP TABLE Licence;
+DROP TABLE IF EXISTS VenteBoutique;
+DROP TABLE IF EXISTS Inventaire;
+DROP TABLE IF EXISTS Reception;
+DROP TABLE IF EXISTS Fournisseur;
+DROP TABLE IF EXISTS Employe;
+DROP TABLE IF EXISTS PhotoAvis;
+DROP TABLE IF EXISTS Avis;
+DROP TABLE IF EXISTS Reglement;
+DROP TABLE IF EXISTS LigneCommande;
+DROP TABLE IF EXISTS Commande;
+DROP TABLE IF EXISTS ModeLivraison;
+DROP TABLE IF EXISTS Favoris;
+DROP TABLE IF EXISTS CarteBancaire;
+DROP TABLE IF EXISTS Adresse;
+DROP TABLE IF EXISTS Client;
+DROP TABLE IF EXISTS Composer;
+DROP TABLE IF EXISTS Apparenter;
+DROP TABLE IF EXISTS Regrouper;
+DROP TABLE IF EXISTS Photo;
+DROP TABLE IF EXISTS Declinaison;
+DROP TABLE IF EXISTS ProduitDerive;
+DROP TABLE IF EXISTS Carte;
+DROP TABLE IF EXISTS Produit;
+DROP TABLE IF EXISTS Regroupement;
+DROP TABLE IF EXISTS Categorie;
+DROP TABLE IF EXISTS Marque;
+DROP TABLE IF EXISTS Licence;
 
 
 -- =====================================================================
