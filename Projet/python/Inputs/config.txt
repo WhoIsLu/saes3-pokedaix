@@ -1,5 +1,5 @@
-fichier_processus = Test01/processus.csv
-fichier_ressources = Test01/ressources.json
+fichier_processus = Test03/processus.csv
+fichier_ressources = Test03/ressources.json
 algorithmes = FIFO,RR
 fichier_global_FIFO = resultats_fifo_global.csv
 fichier_allocations_FIFO = resultats_fifo_allocations.csv
@@ -8,5 +8,5 @@ fichier_allocations_RoundRobin = resultats_roundrobin_allocations.csv
 fichier_global_EDF = resultats_EDF_global.csv
 fichier_allocations_EDF = resultats_EDF_allocations.csv
 fichier_metriques = metriques.csv
-energie = Test01/energie.csv
+energie = Test03/energie.csv
 quantum = 2
