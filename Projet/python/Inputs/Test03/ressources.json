@@ -1,0 +1,6 @@
+{
+  "nbProcesseurs": 1,
+  "ramTotale": 4096,
+  "energieParProc": 50,
+  "processeur": ["CPU1"]
+}
