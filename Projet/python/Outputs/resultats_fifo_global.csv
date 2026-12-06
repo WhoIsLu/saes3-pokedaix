@@ -1,5 +1,0 @@
-id_processus,date_soumission,date_debut,date_fin,ram_necessaire
-P1,1,6,13,512
-P2,2,11,14,256
-P3,2,14,16,1024
-P4,8,16,20,512

@@ -1,0 +1,7 @@
+id_processus,date_debut,date_fin,processeur
+P1,6,7,CPU1
+P2,11,13,CPU2
+P1,10,16,CPU1
+P2,15,16,CPU2
+P3,16,18,CPU1
+P4,18,20,CPU1

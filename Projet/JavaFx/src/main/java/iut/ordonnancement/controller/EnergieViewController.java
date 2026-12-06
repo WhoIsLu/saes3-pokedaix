@@ -28,10 +28,10 @@ public class EnergieViewController {
     private List<Energie> energiesFifo = new ArrayList<>();
     private List<Energie> energiesRR = new ArrayList<>();
 
-    private final static Path FICHIER_ENERGIE = Path.of("../python/Inputs/Test01/energie.csv");
-    private final static Path FICHIER_RESSOURCES = Path.of("../python/Inputs/Test01/ressources.json");
-    private final static Path ALLOCATIONS_FIFO = Path.of("../python/Outputs/resultats_fifo_allocations.csv");
-    private final static Path ALLOCATIONS_RR = Path.of("../python/Outputs/resultats_roundrobin_allocations.csv");
+    private final Path FICHIER_ENERGIE = Configuration.getDossierInputs().resolve("energie.csv");
+    private final Path FICHIER_RESSOURCES = Configuration.getDossierInputs().resolve("ressources.json");
+    private final Path ALLOCATIONS_FIFO = Configuration.getDossierOutputs().resolve("resultats_fifo_allocations.csv");
+    private final Path ALLOCATIONS_RR = Configuration.getDossierOutputs().resolve("resultats_roundrobin_allocations.csv");
 
     @FXML
     private void initialize() {

@@ -16,6 +16,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Spinner;
 import javafx.scene.control.SpinnerValueFactory;
@@ -28,7 +29,7 @@ import javafx.stage.Stage;
 public class ConfigurationViewController {
 
     /** Dossier du programme Python, à côté du dossier JavaFx/ d'où l'application est lancée. */
-    private static final Path DOSSIER_PYTHON = Path.of("../python").toAbsolutePath().normalize();
+    private final Path DOSSIER_PYTHON = Configuration.getDossierPython();
 
     // différentes parties de l'interface graphique
     @FXML private TextField processusField, ressourcesField, energieField;
@@ -38,6 +39,7 @@ public class ConfigurationViewController {
     @FXML private Button lancerButton;
     @FXML private Label statusLabel;
     @FXML private TextArea sortiePythonArea;
+    @FXML private ComboBox<String> testCombo;
 
     private Map<String, TextField> champs;
 
@@ -60,6 +62,14 @@ public class ConfigurationViewController {
         // configure le spinner pour le quantum (valeurs de 1 à 100, valeur provisoire 2)
         quantumSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 100, 2));
         quantumSpinner.disableProperty().bind(rrCheck.selectedProperty().not()); // quantum utile seulement pour RR
+
+        // choix du test : on recharge le config.txt du test choisi
+        testCombo.getItems().setAll(Configuration.listerTests());
+        testCombo.setValue(Configuration.getTest());
+        testCombo.setOnAction(e -> {
+            Configuration.setTest(testCombo.getValue());
+            chargerConfiguration();
+        });
 
         chargerConfiguration();
     }
@@ -168,8 +178,8 @@ public class ConfigurationViewController {
      * @param sousDossier le sous dossier de python/ à ouvrir 
      */
     private void choisirFichier(TextField champ, String sousDossier) {
-        // le dossier à ouvrir est python/sousDossier
-        Path dossier = DOSSIER_PYTHON.resolve(sousDossier);
+        // le dossier à ouvrir est python/sousDossier/TestXX
+        Path dossier = sousDossier.equals("Outputs") ? Configuration.getDossierOutputs() : Configuration.getDossierInputs();
         // le FileChooser ouvre une fenêtre de sélection de fichier
         FileChooser chooser = new FileChooser();
         chooser.setInitialDirectory(dossier.toFile());
@@ -218,11 +228,11 @@ public class ConfigurationViewController {
 
     
     /**
-     * Retourne le chemin du fichier config.txt dans python/Inputs.
+     * Retourne le chemin du fichier config.txt du test courant (python/Inputs/TestXX).
      * @return le chemin du fichier config.txt
      */
     private Path fichierConfig() {
-        return DOSSIER_PYTHON.resolve("Inputs").resolve("config.txt");
+        return Configuration.getDossierInputs().resolve("config.txt");
     }
 
     /**
