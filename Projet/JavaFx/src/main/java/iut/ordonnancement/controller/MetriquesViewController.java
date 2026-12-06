@@ -46,7 +46,7 @@ public class MetriquesViewController {
 
     private Map<String, Metriques> metriques = new HashMap<>();
 
-    private final static Path FICHIER_METRIQUES = Path.of("../python/Outputs/metriques.csv");
+    private final Path FICHIER_METRIQUES = Configuration.getDossierPython().resolve("Outputs/metriques.csv");
 
     @FXML
     private void initialize() {

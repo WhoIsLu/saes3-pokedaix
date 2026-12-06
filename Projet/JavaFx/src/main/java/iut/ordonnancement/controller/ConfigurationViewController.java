@@ -28,7 +28,7 @@ import javafx.stage.Stage;
 public class ConfigurationViewController {
 
     /** Dossier du programme Python, à côté du dossier JavaFx/ d'où l'application est lancée. */
-    private static final Path DOSSIER_PYTHON = Path.of("../python").toAbsolutePath().normalize();
+    private final Path DOSSIER_PYTHON = Configuration.getDossierPython();
 
     // différentes parties de l'interface graphique
     @FXML private TextField processusField, ressourcesField, energieField;

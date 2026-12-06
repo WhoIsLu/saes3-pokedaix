@@ -19,7 +19,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
  */
 public class ListeProcessusViewController {
 
-    private static final String DOSSIER_INPUTS = "../python/Inputs/";
+    private final String DOSSIER_INPUTS = Configuration.getDossierPython() + "/Inputs/";
 
     @FXML
     private TableView<ProcessusEntree> listeProcessusTable;
