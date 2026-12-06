@@ -1,4 +1,4 @@
-#Lecture des fichiers (diff méthodes par fic)
+
 def lire_json(fichier):
     """
     Lit un fichier JSON et retourne son contenu sous forme de dictionnaire.
@@ -33,7 +33,6 @@ def lire_config(fichier):
     for i in range(len(liste_elms)):
        for j in range(len(liste_elms[i])):
             liste_elms[i][j] = liste_elms[i][j].strip() 
-            #print(liste_elms[i][j]) 
 
        cle = liste_elms[i][0]
        valeur = liste_elms[i][1]
