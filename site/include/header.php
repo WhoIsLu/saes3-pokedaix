@@ -13,7 +13,7 @@
         <!-- Logos Connexion et Panier à droite -->
         <div class="d-flex align-items-center">
             <!-- Lien vers la page de connexion / compte -->
-            <a href="connexion.php" class="header-icon ml-2" title="Compte">
+            <a href="inscription.php" class="header-icon ml-2" title="Compte">
                 <img src="images/user.png" alt="Connexion" height="24">
             </a>
 
