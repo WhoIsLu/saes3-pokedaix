@@ -1,11 +1,11 @@
 <?php
-// connexion.php — page de connexion (clients et employés)
+// connexion.php - page de connexion (clients et employés)
 require_once('./include/connexion.php'); // $pdo
 require_once('./include/auth.php');
 
-// Déjà connecté : on repart vers l'accueil
+// Déjà connecté : on dirige vers la page mon compte
 if (estConnecte()) {
-    header('Location: index.php');
+    header('Location: compte.php');
     exit;
 }
 
@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             session_regenerate_id(true);          // anti fixation de session
             $_SESSION['utilisateur'] = $resultat;
 
-            // Cookie « se souvenir de moi » : on ne stocke QUE l'identifiant
+            // Cookie se souvenir de moi : on ne stocke QUE l'identifiant
             if ($souvenir) {
                 setcookie(COOKIE_IDENT, $identifiant, [
                     'expires'  => time() + 30 * 24 * 3600,
@@ -73,7 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $erreur = 'Trop de tentatives échouées. Compte bloqué pendant '
                         . (int) ceil($secondesBlocage / 60) . ' minute(s).';
             } else {
-                // Message volontairement générique (US10)
+                // Message générique
                 $erreur = 'Identifiant ou mot de passe incorrect.';
             }
         }

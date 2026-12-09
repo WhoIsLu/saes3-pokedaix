@@ -1,28 +1,25 @@
 <?php
 
-// --- Session ---------------------------------------------------------
+//Session
 if (session_status() === PHP_SESSION_NONE) {
     session_set_cookie_params([
         'lifetime' => 0,
         'path'     => '/',
-        'httponly' => true,       // inaccessible en JavaScript
+        'httponly' => true,
         'samesite' => 'Lax',
         // 'secure' => true,      // à activer quand le site sera en HTTPS
     ]);
     session_start();
 }
 
-// --- Constantes ------------------------------------------------------
+//Constantes
 define('MAX_TENTATIVES', 5);      // blocage après 5 échecs
 define('DUREE_BLOCAGE',  900);    // 15 minutes
 define('COOKIE_PATH',    '/');
 define('COOKIE_IDENT',   'pokedaix_identifiant'); // "se souvenir de moi"
 define('COOKIE_BLOC',    'pokedaix_block');       // date de fin de blocage
 
-// =====================================================================
-//  Utilisateur connecté
-// =====================================================================
-
+//Utilisateur connecté
 function utilisateur(): ?array
 {
     return $_SESSION['utilisateur'] ?? null;
@@ -115,9 +112,7 @@ function mettreAJourHashSiBesoin(PDO $pdo, string $table, string $cle, int $id, 
     ]);
 }
 
-// =====================================================================
-//  Authentification (client OU employé)
-// =====================================================================
+//Authentification (client OU employé)
 
 /**
  * @return array|null  Tableau utilisateur si succès, null sinon.
@@ -169,9 +164,7 @@ function authentifier(PDO $pdo, string $identifiant, string $mdp): ?array
     return null;
 }
 
-// =====================================================================
-//  Blocage temporaire (US10)
-// =====================================================================
+//Blocage temporaire
 
 function lireTentatives(): array
 {
@@ -240,10 +233,7 @@ function reinitialiserTentatives(): void
     ]);
 }
 
-// =====================================================================
-//  Divers
-// =====================================================================
-
+//Divers
 /**
  * Vérifie qu'une URL de retour reste interne au site (anti open-redirect).
  */
