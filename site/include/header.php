@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/auth.php'; ?>
 <header class="header py-3">
     <!-- conteneur principal du header -->
     <div class="container-fluid px-4 d-flex align-items-center justify-content-between header-bar">
@@ -13,7 +14,7 @@
         <!-- Logos Connexion et Panier à droite -->
         <div class="d-flex align-items-center">
             <!-- Lien vers la page de connexion / compte -->
-            <a href="connexion.php" class="header-icon ml-2" title="Compte">
+            <a href="../connexion.php" class="header-icon ml-2" title="Compte">
                 <img src="images/user.png" alt="Connexion" height="24">
             </a>
 
