@@ -1,0 +1,101 @@
+MariaDB [pokedaix]> USE pokedaix;
+Database changed
+MariaDB [pokedaix]>
+MariaDB [pokedaix]> SHOW TRIGGERS WHERE `Table` = 'Reception';
++----------------+--------+-----------+---------------------------------------------------------------------------------------------------------------------------+--------+------------------------+-------------------------------------------------------------------------------------------+----------------+----------------------+----------------------+--------------------+
+| Trigger        | Event  | Table     | Statement                                                                                                                 | Timing | Created                | sql_mode                                                                                  | Definer        | character_set_client | collation_connection | Database Collation |
++----------------+--------+-----------+---------------------------------------------------------------------------------------------------------------------------+--------+------------------------+-------------------------------------------------------------------------------------------+----------------+----------------------+----------------------+--------------------+
+| t_ai_reception | INSERT | reception | BEGIN
+    UPDATE Declinaison
+    SET stock = stock + NEW.quantiteRecue
+    WHERE idDeclinaison = NEW.idDeclinaison;
+  END | AFTER  | 2026-12-13 19:25:13.48 | STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION | root@localhost | utf8mb4              | utf8mb4_general_ci   | utf8mb4_general_ci |
++----------------+--------+-----------+---------------------------------------------------------------------------------------------------------------------------+--------+------------------------+-------------------------------------------------------------------------------------------+----------------+----------------------+----------------------+--------------------+
+1 row in set (0.035 sec)
+
+MariaDB [pokedaix]> -- stock = 120
+MariaDB [pokedaix]> SELECT idDeclinaison, stock FROM Declinaison WHERE idDeclinaison = 1;
++---------------+-------+
+| idDeclinaison | stock |
++---------------+-------+
+|             1 |   120 |
++---------------+-------+
+1 row in set (0.001 sec)
+
+MariaDB [pokedaix]>
+MariaDB [pokedaix]> -- réception de 10 boosters (fournisseur 1 Asmodee, employé 2 Armand)
+MariaDB [pokedaix]> INSERT INTO Reception (idReception, dateReception, quantiteRecue, idFournisseur, idEmploye, idDeclinaison)
+    -> VALUES (6, CURDATE(), 10, 1, 2, 1);
+Query OK, 1 row affected (0.013 sec)
+
+MariaDB [pokedaix]>
+MariaDB [pokedaix]> -- stock après = 130
+MariaDB [pokedaix]> SELECT idDeclinaison, stock FROM Declinaison WHERE idDeclinaison = 1;
++---------------+-------+
+| idDeclinaison | stock |
++---------------+-------+
+|             1 |   130 |
++---------------+-------+
+1 row in set (0.001 sec)
+
+MariaDB [pokedaix]>
+MariaDB [pokedaix]>
+MariaDB [pokedaix]> SHOW PROCEDURE STATUS WHERE Db = DATABASE();
++----------+----------------------+-----------+----------------+---------------------+---------------------+---------------+---------+----------------------+----------------------+--------------------+
+| Db       | Name                 | Type      | Definer        | Modified            | Created             | Security_type | Comment | character_set_client | collation_connection | Database Collation |
++----------+----------------------+-----------+----------------+---------------------+---------------------+---------------+---------+----------------------+----------------------+--------------------+
+| pokedaix | getNbCommandesClient | PROCEDURE | root@localhost | 2026-12-13 19:25:13 | 2026-12-13 19:25:13 | DEFINER       |         | utf8mb4              | utf8mb4_general_ci   | utf8mb4_general_ci |
++----------+----------------------+-----------+----------------+---------------------+---------------------+---------------+---------+----------------------+----------------------+--------------------+
+1 row in set (0.014 sec)
+
+MariaDB [pokedaix]> -- Commandes de Sophie Martin (client 1) = 3 lignes attendues (commandes 1, 6, 17)
+MariaDB [pokedaix]> SELECT idCommande, idClient, statut FROM Commande WHERE idClient = 1;
++------------+----------+--------+
+| idCommande | idClient | statut |
++------------+----------+--------+
+|          1 |        1 | LIVREE |
+|          6 |        1 | LIVREE |
+|         17 |        1 | PAYEE  |
++------------+----------+--------+
+3 rows in set (0.001 sec)
+
+MariaDB [pokedaix]>
+MariaDB [pokedaix]> -- Appel = 3 attendu
+MariaDB [pokedaix]> CALL getNbCommandesClient(1, @nb);
+Query OK, 1 row affected (0.003 sec)
+
+MariaDB [pokedaix]> SELECT @nb;
++------+
+| @nb  |
++------+
+|    3 |
++------+
+1 row in set (0.000 sec)
+
+MariaDB [pokedaix]>
+MariaDB [pokedaix]> -- client 10, Antoine Faure = 1 attendu (1 commande)
+MariaDB [pokedaix]> CALL getNbCommandesClient(10, @nb);
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [pokedaix]> SELECT @nb;
++------+
+| @nb  |
++------+
+|    1 |
++------+
+1 row in set (0.000 sec)
+
+MariaDB [pokedaix]>
+MariaDB [pokedaix]> -- Client inexistant = 0 attendu
+MariaDB [pokedaix]> CALL getNbCommandesClient(99, @nb);
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [pokedaix]> SELECT @nb;
++------+
+| @nb  |
++------+
+|    0 |
++------+
+1 row in set (0.000 sec)
+
+MariaDB [pokedaix]>
