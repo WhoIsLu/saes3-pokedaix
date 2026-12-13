@@ -152,6 +152,23 @@ saes3-pokedaix/
 
 ---
 
+## Planning de télétravail
+
+Période : du 02/11/2026 au 13/12/2026
+
+| Date       | Jour     | Demi-journée | Horaires      | Salles prévues   | Anas     | Vincent    | Théo      | Lucie     |
+|------------|----------|--------------|---------------|------------------|----------|------------|-----------|-----------|
+| 09/11/2026 | Lundi    | Matin        | 08h00 - 12h30 | B105             | Oui       | Oui       | Oui       | Oui       |
+| 17/11/2026 | Mardi    | Après-midi   | 14h15 - 17h10 | B101, B102       | Oui       | Oui       | Oui       | Oui       |
+| 19/11/2026 | Jeudi    | Matin        | 09h30 - 12h30 | B101             | Oui       | Oui       | Oui       | Oui       |
+| 20/11/2026 | Vendredi | Après-midi   | 14h15 - 15h40 | B009             | Oui       | Oui       | Oui       | Oui       |
+| 27/11/2026 | Vendredi | Matin        | 08h00 - 12h30 | B007, B106, B006 | Oui       | Oui       | Oui       | Oui       |
+| 30/11/2026 | Lundi    | Après-midi   | 14h15 - 17h10 | B104             | Oui       | Oui       | Oui       | Oui       |
+| 02/12/2026 | Mercredi | Après-midi   | 14h15 - 17h10 | B106             | Non       | Oui       | Oui       | Oui       |
+| 04/12/2026 | Vendredi | Matin        | 08h00 - 12h30 | B105             | Non       | Non       | Oui       | Oui       |
+| 08/12/2026 | Mardi    | Après-midi   | 14h15 - 15h40 | B102             | Oui       | Oui       | Oui       | Oui       |
+| 09/12/2026 | Mercredi | Matin        | 08h00 - 12h30 | B105             | Oui       | Oui       | Oui       | Oui       |
+
 ## Bilan individuel par sprint
 
 Chaque membre complète sa ligne à la fin du sprint. Le détail au jour le jour est visible dans les commits et les issues GitHub.
