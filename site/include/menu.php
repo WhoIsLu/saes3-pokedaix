@@ -1,3 +1,21 @@
+<?php
+// Données des sous-menus, lues dans la base
+require_once __DIR__ . '/connexion.php'; // fournit $pdo
+
+$licences = $pdo->query(
+    'SELECT idLicence, nomLicence FROM Licence ORDER BY idLicence'
+)->fetchAll(PDO::FETCH_ASSOC);
+
+// Catégories principales uniquement (sans catégorie parente)
+$categories = $pdo->query(
+    'SELECT idCategorie, nomCategorie FROM Categorie
+     WHERE idCategorieParent IS NULL ORDER BY idCategorie'
+)->fetchAll(PDO::FETCH_ASSOC);
+
+$regroupements = $pdo->query(
+    'SELECT idRegroupement, nomRegroupement FROM Regroupement ORDER BY idRegroupement'
+)->fetchAll(PDO::FETCH_ASSOC);
+?>
 <!-- Barre de navigation -->
 <nav class="navbar">
     <div class="container-fluid flex-column px-3">
@@ -17,8 +35,8 @@
                 <label for="menu-none" class="menu-trigger menu-close">Univers/licence</label>
             </li>
             <li class="nav-item px-1 menu-item-2">
-                <label for="menu-2" class="menu-trigger menu-open">Catalogue</label>
-                <label for="menu-none" class="menu-trigger menu-close">Catalogue</label>
+                <label for="menu-2" class="menu-trigger menu-open">Catégories</label>
+                <label for="menu-none" class="menu-trigger menu-close">Catégories</label>
             </li>
             <li class="nav-item px-1 menu-item-3">
                 <label for="menu-3" class="menu-trigger menu-open">Regroupements</label>
@@ -32,25 +50,19 @@
 
         <div class="submenu-wrapper">
             <div class="submenu-content submenu-1">
-                <a href="menu1_1.php">Pokémon</a>
-                <a href="menu1_2.php">One Piece</a>
-                <a href="menu1_3.php">Lorcana</a>
-                <a href="menu1_4.php">Magic</a>
-                <a href="menu1_5.php">Yu-Gi-Oh</a>
+                <?php foreach ($licences as $licence): ?>
+                    <a href="produits.php?licence=<?= (int) $licence['idLicence'] ?>"><?= htmlspecialchars($licence['nomLicence']) ?></a>
+                <?php endforeach; ?>
             </div>
             <div class="submenu-content submenu-2">
-                <a href="menu2_1.php">Produits scellés</a>
-                <a href="menu2_2.php">Cartes à l'unité</a>
-                <a href="menu2_3.php">Accessoires</a>
-                <a href="menu2_4.php">Produits dérivés</a>
-                <a href="menu2_5.php">sous-catégories</a>
+                <?php foreach ($categories as $categorie): ?>
+                    <a href="produits.php?categorie=<?= (int) $categorie['idCategorie'] ?>"><?= htmlspecialchars($categorie['nomCategorie']) ?></a>
+                <?php endforeach; ?>
             </div>
             <div class="submenu-content submenu-3">
-                <a href="menu3_1.php">Nouveautés</a>
-                <a href="menu3_2.php">Meilleures ventes</a>
-                <a href="menu3_3.php">Soldes</a>
-                <a href="menu3_4.php">Lots</a>
-
+                <?php foreach ($regroupements as $regroupement): ?>
+                    <a href="produits.php?regroupement=<?= (int) $regroupement['idRegroupement'] ?>"><?= htmlspecialchars($regroupement['nomRegroupement']) ?></a>
+                <?php endforeach; ?>
             </div>
             <div class="submenu-content submenu-4">
                 <a href="menu4_1.php">Evènements</a>
