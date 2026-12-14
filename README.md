@@ -105,7 +105,7 @@ Le suivi détaillé se fait dans le [Project Board](https://github.com/users/Who
 | Tâche | Responsable | État |
 | :--- | :--- | :--- |
 | ODJ de la sprint review, CR de réunion et analyse du sprint 2 | Théo | Terminé |
-| Release `v0.2` et bilan du sprint dans le README | Vincent | Terminé |
+| Release `v0.2` et bilan du sprint dans le README | Vincent | A faire |
 
 ### Sprint 3 (14/12 → 10/01)
 
