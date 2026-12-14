@@ -130,48 +130,6 @@ Créneaux de travail en autonomie sur la SAÉ, par semaine (jour, date et horair
 
 ---
 
-## Tests
-
-### Base de données
-- **Création** : [CreaBD.sql](bd/CreaBD.sql), trace d'exécution [trace_creation.txt](bd/trace_creation.txt).
-- **Jeu d'essai et requêtes** : [insertions.sql](bd/insertions.sql) et [selections.sql](bd/selections.sql), traces [trace_insertions.txt](bd/trace_insertions.txt) et [trace_selections.txt](bd/trace_selections.txt).
-- **Procédures stockées et triggers** : [procedures_triggers.sql](bd/procedures_triggers.sql), tests (un cas accepté, un cas refusé) dans [tests_procedure_triggers.sql](bd/tests_procedure_triggers.sql), traces dans le [compte rendu](bd/CompteRendu/Compte_Rendu_BD_Trigger-Procedures_S3.A.01%20%281%29.pdf).
-
-### Site web
-- **Inscription, connexion, déconnexion, sessions et droits** : traces d'exécution dans le [compte rendu inscription/connexion](site/CompteRendu/Compte_Rendu_InscriptionConnection_Web_S3.A.01.pdf) (mot de passe haché en base, message d'erreur générique, blocage après 5 tentatives, accès refusé selon le rôle).
-- Chaque user story a une issue *Tests* dédiée (label `tests`) qui décrit les cas à vérifier.
-- *Cahier de recette : sprint 3.*
-
----
-
-## Arborescence du dépôt
-
-```
-saes3-pokedaix/
-├── bd/                    Base de données
-│   ├── CompteRendu/       Comptes rendus (conception BD, procédures et triggers)
-│   ├── CreaBD.sql         Script de création
-│   ├── insertions.sql     Jeu d'essai
-│   ├── selections.sql     Requêtes de consultation
-│   ├── procedures_triggers.sql
-│   ├── tests_procedure_triggers.sql
-│   └── trace_*.txt        Traces d'exécution
-├── docs/
-│   ├── diagrammes/        Cas d'utilisation, classes métier, séquences, navigation
-│   └── sprint2/           Comptes rendus du sprint 2
-├── maquettes/             Maquettes du site
-├── site/                  Site web PHP
-│   ├── CompteRendu/       Comptes rendus (conception web, inscription/connexion)
-│   ├── Capture-ecran/     Captures (charte graphique)
-│   ├── include/           En-tête, menu, pied de page, connexion PDO, authentification
-│   ├── css/  images/
-│   └── *.php              Pages (accueil, inscription, connexion, compte, fiche produit…)
-├── BackLog Produit.csv    Backlog produit
-└── README.md
-```
-
----
-
 ## Livrables et jalons officiels
 
 | Date | Livrable | Lien |
