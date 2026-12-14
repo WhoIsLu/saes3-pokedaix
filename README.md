@@ -27,10 +27,10 @@ Les rôles Scrum changent à chaque sprint.
 
 | Membre | Sprint 0 (sem. 45-46) | Sprint 1 (sem. 47-48) | Sprint 2 (sem. 49-50) |
 | :--- | :--- | :--- | :--- |
-| Lucie MACHIAVELLI | Scrum Master | Développeuse | *à compléter* |
-| Théo SONNEVILLE | Product Owner | Scrum Master | *à compléter* |
-| Anas OUQUA | Développeur | Product Owner | *à compléter* |
-| Vincent PACORET | Développeur | Développeur | *à compléter* |
+| Lucie MACHIAVELLI | Scrum Master | Développeuse | Développeuse |
+| Théo SONNEVILLE | Product Owner | Scrum Master | Développeur |
+| Anas OUQUA | Développeur | Product Owner | Product Owner |
+| Vincent PACORET | Développeur | Développeur | Scrum Master |
 
 ---
 
