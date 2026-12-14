@@ -159,8 +159,8 @@ Chaque membre complète sa ligne à la fin du sprint.
 
 ### Sprint 1 (16/11 → 29/11) : conception BD et site
 
-| Membre | Travail réalisé | Issues |
-| :--- | :--- | :--- |
+| Membre | Travail réalisé |
+| :--- | :--- |
 | Lucie | Diagramme de classes, schéma relationnel et dictionnaire de données |
 | Anas OUQUA | Partie java |
 | Théo | Charte graphique (index.php, includes, CSS) |
@@ -168,8 +168,8 @@ Chaque membre complète sa ligne à la fin du sprint.
 
 ### Sprint 2 (30/11 → 13/12) : BD et premières pages du site
 
-| Membre | Travail réalisé | Issues |
-| :--- | :--- | :--- |
+| Membre | Travail réalisé |
+| :--- | :--- |
 | Lucie | Procédure stockée n°2 et trigger de mise à jour, US01 et US02 |
 | Anas OUQUA | Script de création de la BD ; US09 création de compte ; procédure n°1 et trigger de contrainte, US16 et US17 |
 | Théo | Jeu d'essai, insertions et requêtes ; dépôt du livrable procédures/triggers ; ODJ, CR et analyse du sprint ; US06 et US07 |
