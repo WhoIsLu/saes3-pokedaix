@@ -7,7 +7,7 @@ Le projet comprend deux modules qui partagent la même base de données :
 - **Site web** (PHP 8, PDO) : site client + console d'administration ;
 - **Base de données** (SQL) : schéma, contraintes, procédures stockées et triggers.
 
-Suivi du projet : [Backlog produit](BackLog%20Produit.csv) · [Milestones](https://github.com/WhoIsLu/saes3-pokedaix/milestones?state=all) · [Issues](https://github.com/WhoIsLu/saes3-pokedaix/issues) · [Project Board](https://github.com/users/WhoIsLu/projects/6)
+Suivi du projet : [Backlog produit](BackLog%20Produit.csv) - [Milestones](https://github.com/WhoIsLu/saes3-pokedaix/milestones?state=all) - [Issues](https://github.com/WhoIsLu/saes3-pokedaix/issues) - [Project Board](https://github.com/users/WhoIsLu/projects/6)
 
 ## Sommaire
 1. [Présentation de l'équipe](#présentation-de-léquipe)
