@@ -52,60 +52,60 @@ Le suivi détaillé se fait dans le [Project Board](https://github.com/users/Who
 
 ### Sprint 0 (03/11 → 15/11) : mise en place et conception
 
-| Tâche | Responsable | État | Issue | Livrable |
-| :--- | :--- | :--- | :--- | :--- |
-| Dépôt GitHub, Project Board, milestones et labels | Lucie | Terminé | [#198](https://github.com/WhoIsLu/saes3-pokedaix/issues/198) | — |
-| Rédaction du backlog produit | Théo | Terminé | [#199](https://github.com/WhoIsLu/saes3-pokedaix/issues/199) | [BackLog Produit.csv](BackLog%20Produit.csv) |
-| Création des issues des US et découpage en tâches | Équipe | Terminé | [#200](https://github.com/WhoIsLu/saes3-pokedaix/issues/200) | [Issues](https://github.com/WhoIsLu/saes3-pokedaix/issues?q=label%3Auser-story) |
-| Diagrammes de cas d'utilisation | Vincent | Terminé | [#201](https://github.com/WhoIsLu/saes3-pokedaix/issues/201) | [docs/diagrammes/use case](docs/diagrammes/use%20case/) |
-| Diagramme de classes métier | Vincent | Terminé | [#202](https://github.com/WhoIsLu/saes3-pokedaix/issues/202) | [diagramme_classe_metier.png](docs/diagrammes/classes/diagramme_classe_metier.png) |
-| Diagrammes de séquence système | Vincent | Terminé | [#203](https://github.com/WhoIsLu/saes3-pokedaix/issues/203) | [docs/diagrammes/sequences](docs/diagrammes/sequences/) |
-| Poker de complexité et validation du backlog par la MOA | Équipe | Terminé | [#204](https://github.com/WhoIsLu/saes3-pokedaix/issues/204) | — |
+| Tâche | Responsable | État | Livrable |
+| :--- | :--- | :--- | :--- |
+| Dépôt GitHub, Project Board, milestones et labels | Lucie | Terminé | — |
+| Rédaction du backlog produit | Théo | Terminé | [BackLog Produit.csv](BackLog%20Produit.csv) |
+| Création des issues des US et découpage en tâches | Équipe | Terminé | [Issues](https://github.com/WhoIsLu/saes3-pokedaix/issues?q=label%3Auser-story) |
+| Diagrammes de cas d'utilisation | Vincent | Terminé | [docs/diagrammes/use case](docs/diagrammes/use%20case/) |
+| Diagramme de classes métier | Vincent | Terminé | [diagramme_classe_metier.png](docs/diagrammes/classes/diagramme_classe_metier.png) |
+| Diagrammes de séquence système | Vincent | Terminé | [docs/diagrammes/sequences](docs/diagrammes/sequences/) |
+| Poker de complexité et validation du backlog par la MOA | Équipe | Terminé | — |
 
 ### Sprint 1 (16/11 → 29/11) : conception BD et site
 
-| Tâche | Responsable | État | Issue | Livrable |
-| :--- | :--- | :--- | :--- | :--- |
-| Charte graphique (`index.php` + includes) | Théo | Terminé | [#205](https://github.com/WhoIsLu/saes3-pokedaix/issues/205) | [Compte rendu conception web](site/CompteRendu/Compte_Rendu_Conception_Web_S3.A.01%20%282%29.pdf) · [capture](site/Capture-ecran/Charte-Graphique.png) |
-| Schéma d'enchaînement des pages + diagramme d'état de la commande | Vincent | Terminé | [#206](https://github.com/WhoIsLu/saes3-pokedaix/issues/206) | [Compte rendu conception web](site/CompteRendu/Compte_Rendu_Conception_Web_S3.A.01%20%282%29.pdf) · [diagramme de navigation](docs/diagrammes/navigation/diagramme_de_navigation.drawio.png) |
-| BD : diagramme de classes | Lucie | Terminé | [#207](https://github.com/WhoIsLu/saes3-pokedaix/issues/207) | [Compte rendu création BD](bd/CompteRendu/Compte_Rendu_Creation_BD_S3.A.01.pdf) |
-| BD : schéma relationnel | Lucie | Terminé | [#208](https://github.com/WhoIsLu/saes3-pokedaix/issues/208) | [Compte rendu création BD](bd/CompteRendu/Compte_Rendu_Creation_BD_S3.A.01.pdf) |
-| BD : dictionnaire de données | Lucie | Terminé | [#209](https://github.com/WhoIsLu/saes3-pokedaix/issues/209) | [Compte rendu création BD](bd/CompteRendu/Compte_Rendu_Creation_BD_S3.A.01.pdf) |
+| Tâche | Responsable | État | Livrable |
+| :--- | :--- | :--- | :--- |
+| Charte graphique (`index.php` + includes) | Théo | Terminé | [Compte rendu conception web](site/CompteRendu/Compte_Rendu_Conception_Web_S3.A.01%20%282%29.pdf) |
+| Schéma d'enchaînement des pages + diagramme d'état de la commande | Vincent | Terminé | [Compte rendu conception web](site/CompteRendu/Compte_Rendu_Conception_Web_S3.A.01%20%282%29.pdf) |
+| BD : diagramme de classes | Lucie | Terminé | [Compte rendu création BD](bd/CompteRendu/Compte_Rendu_Creation_BD_S3.A.01.pdf) |
+| BD : schéma relationnel | Lucie | Terminé | [Compte rendu création BD](bd/CompteRendu/Compte_Rendu_Creation_BD_S3.A.01.pdf) |
+| BD : dictionnaire de données | Lucie | Terminé | [Compte rendu création BD](bd/CompteRendu/Compte_Rendu_Creation_BD_S3.A.01.pdf) |
 
 ### Sprint 2 (30/11 → 13/12) : BD et premières pages du site
 
 **Base de données**
 
-| Tâche | Responsable | État | Issue | Livrable |
-| :--- | :--- | :--- | :--- | :--- |
-| Script de création (tables, clés, contraintes) | Anas | Terminé | [#210](https://github.com/WhoIsLu/saes3-pokedaix/issues/210) | [CreaBD.sql](bd/CreaBD.sql) · [trace](bd/trace_creation.txt) |
-| Jeu d'essai, insertions et requêtes de sélection | Théo | Terminé | [#211](https://github.com/WhoIsLu/saes3-pokedaix/issues/211) | [insertions.sql](bd/insertions.sql) · [selections.sql](bd/selections.sql) · [traces](bd/trace_insertions.txt) |
-| Procédure stockée n°1 + trigger de contrainte | Anas | À faire | [#213](https://github.com/WhoIsLu/saes3-pokedaix/issues/213) | [procedures_triggers.sql](bd/procedures_triggers.sql) |
-| Procédure stockée n°2 + trigger de mise à jour | Lucie | À faire | [#214](https://github.com/WhoIsLu/saes3-pokedaix/issues/214) | [procedures_triggers.sql](bd/procedures_triggers.sql) |
-| Regroupement des traces et dépôt du livrable procédures/triggers | Théo | Terminé | [#215](https://github.com/WhoIsLu/saes3-pokedaix/issues/215) | [Compte rendu procédures et triggers](bd/CompteRendu/Compte_Rendu_BD_Trigger-Procedures_S3.A.01%20%281%29.pdf) · [tests](bd/tests_procedure_triggers.sql) |
+| Tâche | Responsable | État  | Livrable |
+| :--- | :--- | :--- | :--- |
+| Script de création (tables, clés, contraintes) | Anas | Terminé | [CreaBD.sql](bd/CreaBD.sql) - [trace](bd/trace_creation.txt) |
+| Jeu d'essai, insertions et requêtes de sélection | Théo | Terminé | [insertions.sql](bd/insertions.sql) - [selections.sql](bd/selections.sql) _ [traces](bd/trace_insertions.txt) |
+| Procédure stockée n°1 + trigger de contrainte | Anas | Terminé | [procedures_triggers.sql](bd/procedures_triggers.sql) |
+| Procédure stockée n°2 + trigger de mise à jour | Lucie | Terminé | [procedures_triggers.sql](bd/procedures_triggers.sql) |
+| Regroupement des traces et dépôt du livrable procédures/triggers | Théo | Terminé | [Compte rendu procédures et triggers](bd/CompteRendu/Compte_Rendu_BD_Trigger-Procedures_S3.A.01%20%281%29.pdf) - [tests](bd/tests_procedure_triggers.sql) |
 
 **Site web**
 
-| User story / tâche | Responsable | État | Issue | Livrable |
-| :--- | :--- | :--- | :--- | :--- |
-| US09 Créer un compte | Anas | Terminé | [#7](https://github.com/WhoIsLu/saes3-pokedaix/issues/7) | [inscription.php](site/inscription.php) |
-| US10 Se connecter et se déconnecter | Vincent | Terminé | [#8](https://github.com/WhoIsLu/saes3-pokedaix/issues/8) | [connexion.php](site/connexion.php) · [deconnexion.php](site/deconnexion.php) |
-| Sessions, cookies et droits selon le rôle | Vincent | Terminé | [#212](https://github.com/WhoIsLu/saes3-pokedaix/issues/212) | [auth.php](site/include/auth.php) · [Compte rendu inscription/connexion](site/CompteRendu/Compte_Rendu_InscriptionConnection_Web_S3.A.01.pdf) |
-| US11 Gérer mes adresses de livraison | Vincent | Terminé | [#9](https://github.com/WhoIsLu/saes3-pokedaix/issues/9) | — |
-| US01 Parcourir les catégories | Lucie | À faire | [#2](https://github.com/WhoIsLu/saes3-pokedaix/issues/2) | — |
-| US02 Rechercher un produit par mot-clé | Lucie | À faire | [#10](https://github.com/WhoIsLu/saes3-pokedaix/issues/10) | — |
-| US06 Consulter la fiche d'un produit | Théo | À faire | [#14](https://github.com/WhoIsLu/saes3-pokedaix/issues/14) | [ficheProduit.php](site/ficheProduit.php) |
-| US07 Voir qu'un produit est en rupture | Théo | À faire | [#15](https://github.com/WhoIsLu/saes3-pokedaix/issues/15) | — |
-| US16 Ajouter au panier avec la déclinaison | Anas | À faire | [#52](https://github.com/WhoIsLu/saes3-pokedaix/issues/52) | — |
-| US17 Modifier les quantités du panier | Anas | À faire | [#72](https://github.com/WhoIsLu/saes3-pokedaix/issues/72) | — |
-| Captures des traces et dépôt du livrable PHP | Théo | À faire | [#216](https://github.com/WhoIsLu/saes3-pokedaix/issues/216) | — |
+| User story / tâche | Responsable | État | Livrable |
+| :--- | :--- | :--- | :--- |
+| US09 Créer un compte | Anas | Terminé | [inscription.php](site/inscription.php) |
+| US10 Se connecter et se déconnecter | Vincent | Terminé | [connexion.php](site/connexion.php) - [deconnexion.php](site/deconnexion.php) |
+| Sessions, cookies et droits selon le rôle | Vincent | Terminé | [auth.php](site/include/auth.php) - [Compte rendu inscription/connexion](site/CompteRendu/Compte_Rendu_InscriptionConnection_Web_S3.A.01.pdf) |
+| US11 Gérer mes adresses de livraison | Vincent | Terminé | — |
+| US01 Parcourir les catégories | Lucie | À faire | — |
+| US02 Rechercher un produit par mot-clé | Lucie | À faire | — |
+| US06 Consulter la fiche d'un produit | Théo | À faire | [ficheProduit.php](site/ficheProduit.php) |
+| US07 Voir qu'un produit est en rupture | Théo | À faire | — |
+| US16 Ajouter au panier avec la déclinaison | Anas | À faire | — |
+| US17 Modifier les quantités du panier | Anas | À faire | — |
+| Captures des traces et dépôt du livrable PHP | Théo | À faire | — |
 
 **Gestion de projet**
 
-| Tâche | Responsable | État | Issue |
-| :--- | :--- | :--- | :--- |
-| ODJ de la sprint review, CR de réunion et analyse du sprint 2 | Théo | Terminé | [#217](https://github.com/WhoIsLu/saes3-pokedaix/issues/217) |
-| Release `v0.2` et bilan du sprint dans le README | Vincent | En cours | [#218](https://github.com/WhoIsLu/saes3-pokedaix/issues/218) |
+| Tâche | Responsable | État |
+| :--- | :--- | :--- |
+| ODJ de la sprint review, CR de réunion et analyse du sprint 2 | Théo | Terminé |
+| Release `v0.2` et bilan du sprint dans le README | Vincent | Terminé |
 
 ### Sprint 3 (14/12 → 10/01)
 
@@ -127,21 +127,6 @@ Créneaux de travail en autonomie sur la SAÉ, par semaine (jour, date et horair
 | S51 (14/12 → 18/12) | *à compléter* | | | | | |
 | S01 (04/01 → 08/01) | *à compléter* | | | | | |
 | S02 (11/01 → 15/01) | *à compléter* | | | | | |
-
-**Présence de chaque membre**
-
-| Date | Horaires | Anas | Vincent | Théo | Lucie |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| Lun. 09/11 | 08h00 – 12h30 | ✅ | ✅ | ✅ | ✅ |
-| Mar. 17/11 | 14h15 – 17h10 | ✅ | ✅ | ✅ | ✅ |
-| Jeu. 19/11 | 09h30 – 12h30 | ✅ | ✅ | ✅ | ✅ |
-| Ven. 20/11 | 14h15 – 15h40 | ✅ | ✅ | ✅ | ✅ |
-| Ven. 27/11 | 08h00 – 12h30 | ✅ | ✅ | ✅ | ✅ |
-| Lun. 30/11 | 14h15 – 17h10 | ✅ | ✅ | ✅ | ✅ |
-| Mer. 02/12 | 14h15 – 17h10 | ❌ | ✅ | ✅ | ✅ |
-| Ven. 04/12 | 08h00 – 12h30 | ❌ | ❌ | ✅ | ✅ |
-| Mar. 08/12 | 14h15 – 15h40 | ✅ | ✅ | ✅ | ✅ |
-| Mer. 09/12 | 08h00 – 12h30 | ✅ | ✅ | ✅ | ✅ |
 
 ---
 
