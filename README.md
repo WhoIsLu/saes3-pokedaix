@@ -25,12 +25,12 @@ Suivi du projet : [Backlog produit](BackLog%20Produit.csv) - [Milestones](https:
 
 Les rôles Scrum changent à chaque sprint.
 
-| Membre | GitHub | Sprint 0 (sem. 45-46) | Sprint 1 (sem. 47-48) | Sprint 2 (sem. 49-50) |
-| :--- | :--- | :--- | :--- | :--- |
-| Lucie MACHIAVELLI | [@WhoIsLu](https://github.com/WhoIsLu) | Scrum Master | Développeuse | *à compléter* |
-| Théo SONNEVILLE | [@theosonneville](https://github.com/theosonneville) | Product Owner | Scrum Master | *à compléter* |
-| Anas OUQUA | [@anasouqua26](https://github.com/anasouqua26) | Développeur | Product Owner | *à compléter* |
-| Vincent PACORET | [@pepito-arc](https://github.com/pepito-arc) | Développeur | Développeur | *à compléter* |
+| Membre | Sprint 0 (sem. 45-46) | Sprint 1 (sem. 47-48) | Sprint 2 (sem. 49-50) |
+| :--- | :--- | :--- | :--- |
+| Lucie MACHIAVELLI | Scrum Master | Développeuse | *à compléter* |
+| Théo SONNEVILLE | Product Owner | Scrum Master | *à compléter* |
+| Anas OUQUA | Développeur | Product Owner | *à compléter* |
+| Vincent PACORET | Développeur | Développeur | *à compléter* |
 
 ---
 
