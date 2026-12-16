@@ -5,3 +5,11 @@ USE pokedaix;
 
 source ../pokedaix_creation.sql
 source ../insertions.sql
+source ../selections.sql
+source ../procedures_triggers.sql
+
+
+
+
+
+

@@ -1,5 +1,3 @@
-MariaDB [pokedaix]> USE pokedaix;
-Database changed
 MariaDB [pokedaix]>
 MariaDB [pokedaix]> SHOW TRIGGERS WHERE `Table` = 'Reception';
 +----------------+--------+-----------+---------------------------------------------------------------------------------------------------------------------------+--------+------------------------+-------------------------------------------------------------------------------------------+----------------+----------------------+----------------------+--------------------+
@@ -9,9 +7,9 @@ MariaDB [pokedaix]> SHOW TRIGGERS WHERE `Table` = 'Reception';
     UPDATE Declinaison
     SET stock = stock + NEW.quantiteRecue
     WHERE idDeclinaison = NEW.idDeclinaison;
-  END | AFTER  | 2026-12-13 19:25:13.48 | STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION | root@localhost | utf8mb4              | utf8mb4_general_ci   | utf8mb4_general_ci |
+  END | AFTER  | 2026-12-13 21:02:30.14 | STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION | root@localhost | utf8mb4              | utf8mb4_general_ci   | utf8mb4_general_ci |
 +----------------+--------+-----------+---------------------------------------------------------------------------------------------------------------------------+--------+------------------------+-------------------------------------------------------------------------------------------+----------------+----------------------+----------------------+--------------------+
-1 row in set (0.035 sec)
+1 row in set (0.053 sec)
 
 MariaDB [pokedaix]> -- stock = 120
 MariaDB [pokedaix]> SELECT idDeclinaison, stock FROM Declinaison WHERE idDeclinaison = 1;
@@ -26,7 +24,7 @@ MariaDB [pokedaix]>
 MariaDB [pokedaix]> -- réception de 10 boosters (fournisseur 1 Asmodee, employé 2 Armand)
 MariaDB [pokedaix]> INSERT INTO Reception (idReception, dateReception, quantiteRecue, idFournisseur, idEmploye, idDeclinaison)
     -> VALUES (6, CURDATE(), 10, 1, 2, 1);
-Query OK, 1 row affected (0.013 sec)
+Query OK, 1 row affected (0.010 sec)
 
 MariaDB [pokedaix]>
 MariaDB [pokedaix]> -- stock après = 130
@@ -44,9 +42,10 @@ MariaDB [pokedaix]> SHOW PROCEDURE STATUS WHERE Db = DATABASE();
 +----------+----------------------+-----------+----------------+---------------------+---------------------+---------------+---------+----------------------+----------------------+--------------------+
 | Db       | Name                 | Type      | Definer        | Modified            | Created             | Security_type | Comment | character_set_client | collation_connection | Database Collation |
 +----------+----------------------+-----------+----------------+---------------------+---------------------+---------------+---------+----------------------+----------------------+--------------------+
-| pokedaix | getNbCommandesClient | PROCEDURE | root@localhost | 2026-12-13 19:25:13 | 2026-12-13 19:25:13 | DEFINER       |         | utf8mb4              | utf8mb4_general_ci   | utf8mb4_general_ci |
+| pokedaix | getNbCommandesClient | PROCEDURE | root@localhost | 2026-12-13 21:02:30 | 2026-12-13 21:02:30 | DEFINER       |         | utf8mb4              | utf8mb4_general_ci   | utf8mb4_general_ci |
+| pokedaix | getStockDeclinaison  | PROCEDURE | root@localhost | 2026-12-13 21:02:30 | 2026-12-13 21:02:30 | DEFINER       |         | utf8mb4              | utf8mb4_general_ci   | utf8mb4_general_ci |
 +----------+----------------------+-----------+----------------+---------------------+---------------------+---------------+---------+----------------------+----------------------+--------------------+
-1 row in set (0.014 sec)
+2 rows in set (0.012 sec)
 
 MariaDB [pokedaix]> -- Commandes de Sophie Martin (client 1) = 3 lignes attendues (commandes 1, 6, 17)
 MariaDB [pokedaix]> SELECT idCommande, idClient, statut FROM Commande WHERE idClient = 1;
@@ -62,7 +61,7 @@ MariaDB [pokedaix]> SELECT idCommande, idClient, statut FROM Commande WHERE idCl
 MariaDB [pokedaix]>
 MariaDB [pokedaix]> -- Appel = 3 attendu
 MariaDB [pokedaix]> CALL getNbCommandesClient(1, @nb);
-Query OK, 1 row affected (0.003 sec)
+Query OK, 1 row affected (0.001 sec)
 
 MariaDB [pokedaix]> SELECT @nb;
 +------+
@@ -75,7 +74,7 @@ MariaDB [pokedaix]> SELECT @nb;
 MariaDB [pokedaix]>
 MariaDB [pokedaix]> -- client 10, Antoine Faure = 1 attendu (1 commande)
 MariaDB [pokedaix]> CALL getNbCommandesClient(10, @nb);
-Query OK, 1 row affected (0.001 sec)
+Query OK, 1 row affected (0.000 sec)
 
 MariaDB [pokedaix]> SELECT @nb;
 +------+
@@ -88,7 +87,7 @@ MariaDB [pokedaix]> SELECT @nb;
 MariaDB [pokedaix]>
 MariaDB [pokedaix]> -- Client inexistant = 0 attendu
 MariaDB [pokedaix]> CALL getNbCommandesClient(99, @nb);
-Query OK, 1 row affected (0.001 sec)
+Query OK, 1 row affected (0.000 sec)
 
 MariaDB [pokedaix]> SELECT @nb;
 +------+
@@ -99,3 +98,111 @@ MariaDB [pokedaix]> SELECT @nb;
 1 row in set (0.000 sec)
 
 MariaDB [pokedaix]>
+MariaDB [pokedaix]> -- ---------- Procédure getStockDeclinaison ----------
+MariaDB [pokedaix]> SHOW PROCEDURE STATUS WHERE Db = DATABASE() AND Name = 'getStockDeclinaison';
++----------+---------------------+-----------+----------------+---------------------+---------------------+---------------+---------+----------------------+----------------------+--------------------+
+| Db       | Name                | Type      | Definer        | Modified            | Created             | Security_type | Comment | character_set_client | collation_connection | Database Collation |
++----------+---------------------+-----------+----------------+---------------------+---------------------+---------------+---------+----------------------+----------------------+--------------------+
+| pokedaix | getStockDeclinaison | PROCEDURE | root@localhost | 2026-12-13 21:02:30 | 2026-12-13 21:02:30 | DEFINER       |         | utf8mb4              | utf8mb4_general_ci   | utf8mb4_general_ci |
++----------+---------------------+-----------+----------------+---------------------+---------------------+---------------+---------+----------------------+----------------------+--------------------+
+1 row in set (0.009 sec)
+
+MariaDB [pokedaix]>
+MariaDB [pokedaix]> -- Déclinaison 9 (Coffret Dresseur d'Élite) : stock = 8
+MariaDB [pokedaix]> SELECT idDeclinaison, stock FROM Declinaison WHERE idDeclinaison = 9;
++---------------+-------+
+| idDeclinaison | stock |
++---------------+-------+
+|             9 |     8 |
++---------------+-------+
+1 row in set (0.001 sec)
+
+MariaDB [pokedaix]> -- Appel = 8 attendu
+MariaDB [pokedaix]> CALL getStockDeclinaison(9, @stock);
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [pokedaix]> SELECT @stock;
++--------+
+| @stock |
++--------+
+|      8 |
++--------+
+1 row in set (0.000 sec)
+
+MariaDB [pokedaix]>
+MariaDB [pokedaix]> -- Déclinaison 7 (en rupture) = 0 attendu
+MariaDB [pokedaix]> CALL getStockDeclinaison(7, @stock);
+Query OK, 1 row affected (0.000 sec)
+
+MariaDB [pokedaix]> SELECT @stock;
++--------+
+| @stock |
++--------+
+|      0 |
++--------+
+1 row in set (0.000 sec)
+
+MariaDB [pokedaix]>
+MariaDB [pokedaix]> -- Déclinaison inexistante = 0 attendu
+MariaDB [pokedaix]> CALL getStockDeclinaison(999, @stock);
+Query OK, 1 row affected (0.000 sec)
+
+MariaDB [pokedaix]> SELECT @stock;
++--------+
+| @stock |
++--------+
+|      0 |
++--------+
+1 row in set (0.000 sec)
+
+MariaDB [pokedaix]>
+MariaDB [pokedaix]>
+MariaDB [pokedaix]> -- ---------- Trigger de contrainte t_bi_lignecommande ----------
+MariaDB [pokedaix]> SHOW TRIGGERS WHERE `Table` = 'LigneCommande';
++--------------------+--------+---------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------+------------------------+-------------------------------------------------------------------------------------------+----------------+----------------------+----------------------+--------------------+
+| Trigger            | Event  | Table         | Statement                                                                                                                                                                                                                                                                                           | Timing | Created                | sql_mode                                                                                  | Definer        | character_set_client | collation_connection | Database Collation |
++--------------------+--------+---------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------+------------------------+-------------------------------------------------------------------------------------------+----------------+----------------------+----------------------+--------------------+
+| t_bi_lignecommande | INSERT | lignecommande | BEGIN
+    DECLARE vStock INT;
+
+    SELECT stock INTO vStock
+    FROM Declinaison
+    WHERE idDeclinaison = NEW.idDeclinaison;
+
+    IF NEW.quantite > vStock THEN
+      SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Quantité commandée supérieure au stock disponible';
+    END IF;
+  END    | BEFORE | 2026-12-13 21:02:30.19 | STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION | root@localhost | utf8mb4              | utf8mb4_general_ci   | utf8mb4_general_ci |
++--------------------+--------+---------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------+------------------------+-------------------------------------------------------------------------------------------+----------------+----------------------+----------------------+--------------------+
+1 row in set (0.011 sec)
+
+MariaDB [pokedaix]>
+MariaDB [pokedaix]> -- Cas accepté : 2 coffrets (déclinaison 9, stock 8) dans la commande 1
+MariaDB [pokedaix]> INSERT INTO LigneCommande (idCommande, idDeclinaison, quantite, prixUnitaire)
+    -> VALUES (1, 9, 2, 49.90);
+Query OK, 1 row affected (0.010 sec)
+
+MariaDB [pokedaix]> -- 1 ligne attendue
+MariaDB [pokedaix]> SELECT idCommande, idDeclinaison, quantite FROM LigneCommande WHERE idCommande = 1 AND idDeclinaison = 9;
++------------+---------------+----------+
+| idCommande | idDeclinaison | quantite |
++------------+---------------+----------+
+|          1 |             9 |        2 |
++------------+---------------+----------+
+1 row in set (0.001 sec)
+
+MariaDB [pokedaix]>
+MariaDB [pokedaix]> -- Cas refusé : 1 article de la déclinaison 7 (stock 0)
+MariaDB [pokedaix]> -- Erreur attendue : "Quantité commandée supérieure au stock disponible"
+MariaDB [pokedaix]> INSERT INTO LigneCommande (idCommande, idDeclinaison, quantite, prixUnitaire)
+    -> VALUES (1, 7, 1, 199.90);
+ERROR 1644 (45000): Quantité commandée supérieure au stock disponible
+MariaDB [pokedaix]> -- 0 ligne attendue : l'insertion a été refusée
+MariaDB [pokedaix]> SELECT idCommande, idDeclinaison, quantite FROM LigneCommande WHERE idCommande = 1 AND idDeclinaison = 7;
+Empty set (0.000 sec)
+
+MariaDB [pokedaix]>
+MariaDB [pokedaix]> -- Remise en état de la base (suppression de la ligne du cas accepté)
+MariaDB [pokedaix]> DELETE FROM LigneCommande WHERE idCommande = 1 AND idDeclinaison = 9;
+Query OK, 1 row affected (0.001 sec)
