@@ -96,8 +96,8 @@ Le suivi détaillé se fait dans le [Project Board](https://github.com/users/Who
 | US02 Rechercher un produit par mot-clé | Lucie | À faire | — |
 | US06 Consulter la fiche d'un produit | Théo | À faire | [ficheProduit.php](site/ficheProduit.php) |
 | US07 Voir qu'un produit est en rupture | Théo | À faire | — |
-| US16 Ajouter au panier avec la déclinaison | Anas | À faire | — |
-| US17 Modifier les quantités du panier | Anas | À faire | — |
+| US16 Ajouter au panier avec la déclinaison | Anas | Terminé | [formAjoutPanier.php](site/include/formAjoutPanier.php) - [ajoutPanier.php](site/ajoutPanier.php) |
+| US17 Modifier les quantités du panier | Anas | Terminé | [panier.php](site/panier.php) |
 | Captures des traces et dépôt du livrable PHP | Théo | À faire | — |
 
 **Gestion de projet**
