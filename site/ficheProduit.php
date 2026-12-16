@@ -145,9 +145,16 @@ if (!isset($_GET['id'])) {
                         </select>
                     </form>
 
-                    <!-- Ajout au panier : on envoie la déclinaison et la quantité -->
-                    <form method="POST" action="panier.php" class="d-flex mt-2">
-                        <input type="hidden" name="idDeclinaison" value="<?php echo $choisie['idDeclinaison']; ?>">
+                    <!-- Message d'erreur laissé par ajoutPanier.php (stock insuffisant, limite...), affiché une seule fois -->
+                    <?php if (isset($_SESSION['erreurPanier'])) { ?>
+                        <div class="alert alert-danger mt-2"><?php echo htmlspecialchars($_SESSION['erreurPanier']); ?></div>
+                        <?php unset($_SESSION['erreurPanier']); ?>
+                    <?php } ?>
+
+                    <!-- Ajout au panier : on envoie le produit, la déclinaison et la quantité à ajoutPanier.php -->
+                    <form method="POST" action="ajoutPanier.php" class="d-flex mt-2">
+                        <input type="hidden" name="idProduit" value="<?php echo $idProduit; ?>">
+                        <input type="hidden" name="declinaison" value="<?php echo $choisie['idDeclinaison']; ?>">
                         <input type="number" name="quantite" value="1" min="1" max="<?php echo $choisie['stock']; ?>" class="form-control w-25 mr-2">
                         <button type="submit" class="btn btn-recherche flex-grow-1">Ajouter au panier</button>
                     </form>
