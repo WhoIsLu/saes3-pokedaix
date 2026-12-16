@@ -371,3 +371,74 @@ footer {
     font-weight: 600;
     letter-spacing: 0.03em;
 }
+
+
+/* Fiche produit : photo dans un cadre arrondi au format 4/3, sans déformation */
+.fiche-photo {
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    background-color: #ffffff;
+    border: 1px solid var(--gris-bordure);
+    border-radius: 14px;
+    transition: transform 0.3s ease; /* le zoom se fait en douceur */
+}
+
+/* au survol de la souris, les images grandissent un peu (105 %) */
+
+.fiche-miniature:hover {
+    transform: scale(1.05);
+}
+
+/* miniatures carrées sous la grande photo */
+.fiche-miniature {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    margin-right: 8px;
+    border: 2px solid var(--gris-bordure);
+    border-radius: 8px;
+    cursor: pointer; /* main au survol : on voit qu'on peut cliquer */
+    transition: transform 0.3s ease;
+}
+
+/* miniature de la photo affichée en grand */
+.fiche-miniature.active {
+    border-color: var(--ocre);
+}
+
+/* compteur "1 / 2" en bas à droite de la grande photo */
+.fiche-compteur {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    padding: 0 8px;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.8);
+    font-size: 0.8rem;
+}
+
+/* flèches rondes posées sur la grande photo, centrées en hauteur */
+.fiche-fleche {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1; /* reste au-dessus de la photo même quand elle grandit */
+    width: 40px;
+    height: 40px;
+    line-height: 36px;
+    text-align: center;
+    font-size: 1.8rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--ocre);
+    color: #ffffff;
+}
+
+.fiche-fleche:hover {
+    background-color: var(--jaune);
+    color: var(--texte);
+}
+
+.fiche-fleche-gauche { left: 10px; }
+.fiche-fleche-droite { right: 10px; }

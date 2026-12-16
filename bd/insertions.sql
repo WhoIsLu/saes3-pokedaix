@@ -272,8 +272,8 @@ INSERT INTO Declinaison (idDeclinaison, prix, prixSolde, stock, stockMin, stockM
 -- à modifier plus tard : les chemins des photos sont de simples exemples
 -- Photos : 2 par déclinaison, recto et verso
 INSERT INTO Photo (idPhoto, url, idDeclinaison) VALUES
-(1, 'img/produits/1_recto.jpg', 1),   (2, 'img/produits/1_verso.jpg', 1),
-(3, 'img/produits/2_recto.jpg', 2),   (4, 'img/produits/2_verso.jpg', 2),
+(1, 'images/booster/flammes_provencales_recto.png', 1),   (2, 'images/booster/flammes_provencales_verso.png', 1),
+(3, 'images/booster/flammes_provencales_recto.png', 2),   (4, 'images/booster/flammes_provencales_verso.png', 2),
 (5, 'img/produits/3_recto.jpg', 3),   (6, 'img/produits/3_verso.jpg', 3),
 (7, 'img/produits/4_recto.jpg', 4),   (8, 'img/produits/4_verso.jpg', 4),
 (9, 'img/produits/5_recto.jpg', 5),   (10, 'img/produits/5_verso.jpg', 5),
