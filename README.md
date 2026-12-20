@@ -92,13 +92,13 @@ Le suivi détaillé se fait dans le [Project Board](https://github.com/users/Who
 | US10 Se connecter et se déconnecter | Vincent | Terminé | [connexion.php](site/connexion.php) - [deconnexion.php](site/deconnexion.php) |
 | Sessions, cookies et droits selon le rôle | Vincent | Terminé | [auth.php](site/include/auth.php) - [Compte rendu inscription/connexion](site/CompteRendu/Compte_Rendu_InscriptionConnection_Web_S3.A.01.pdf) |
 | US11 Gérer mes adresses de livraison | Vincent | Terminé | — |
-| US01 Parcourir les catégories | Lucie | À faire | — |
-| US02 Rechercher un produit par mot-clé | Lucie | À faire | — |
-| US06 Consulter la fiche d'un produit | Théo | À faire | [ficheProduit.php](site/ficheProduit.php) |
-| US07 Voir qu'un produit est en rupture | Théo | À faire | — |
+| US01 Parcourir les catégories | Lucie | Terminé | [produits.php](site/produits.php) - [Compte rendu US prioritaires](site/CompteRendu/Compte_Rendu_USPrioritaires_Web_S3.A.01.pdf) |
+| US02 Rechercher un produit par mot-clé | Lucie | Terminé | [recherche.php](site/recherche.php) - [Compte rendu US prioritaires](site/CompteRendu/Compte_Rendu_USPrioritaires_Web_S3.A.01.pdf) |
+| US06 Consulter la fiche d'un produit | Théo | Terminé | [ficheProduit.php](site/ficheProduit.php) - [Compte rendu US prioritaires](site/CompteRendu/Compte_Rendu_USPrioritaires_Web_S3.A.01.pdf) |
+| US07 Voir qu'un produit est en rupture | Théo | Terminé | [ficheProduit.php](site/ficheProduit.php) - [Compte rendu US prioritaires](site/CompteRendu/Compte_Rendu_USPrioritaires_Web_S3.A.01.pdf) |
 | US16 Ajouter au panier avec la déclinaison | Anas | Terminé | [formAjoutPanier.php](site/include/formAjoutPanier.php) - [ajoutPanier.php](site/ajoutPanier.php) |
 | US17 Modifier les quantités du panier | Anas | Terminé | [panier.php](site/panier.php) |
-| Captures des traces et dépôt du livrable PHP | Théo | À faire | — |
+| Captures des traces et dépôt du livrable PHP | Théo | Terminé | [Compte rendu US prioritaires](site/CompteRendu/Compte_Rendu_USPrioritaires_Web_S3.A.01.pdf) |
 
 **Gestion de projet**
 
