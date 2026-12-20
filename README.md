@@ -181,7 +181,8 @@ saes3-pokedaix/
 | 06/12/2026 | BD : script de création + insertions | [CreaBD.sql](bd/CreaBD.sql) - [insertions.sql](bd/insertions.sql) - [selections.sql](bd/selections.sql) |
 | 06/12/2026 | PHP : authentification, sessions, mots de passe chiffrés | [Compte rendu inscription/connexion](site/CompteRendu/Compte_Rendu_InscriptionConnection_Web_S3.A.01.pdf) |
 | 13/12/2026 | BD : procédures stockées et triggers | [Compte rendu procédures et triggers](bd/CompteRendu/Compte_Rendu_BD_Trigger-Procedures_S3.A.01%20%281%29.pdf) |
-| 23/12/2026 | PHP : pages des US prioritaires (catalogue, recherche, fiche produit, panier), dépôt sur WebEtude | [Compte rendu US prioritaires](site/CompteRendu/Compte_Rendu_USPrioritaires_Web_S3.A.01.pdf) |
+| 16/12/2026 | PHP : pages des US prioritaires (catalogue, recherche, fiche produit, panier), dépôt sur WebEtude | [Compte rendu US prioritaires](site/CompteRendu/Compte_Rendu_USPrioritaires_Web_S3.A.01.pdf) |
+| 23/12/2026 | PHP: Cahier de Recette+Appel procédures+ Autres users story | - |
 | 15/01/2027 | Livraison finale (site + BD, cahier de recette, documentations) | - |
 
 ---
