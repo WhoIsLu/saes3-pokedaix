@@ -80,6 +80,8 @@ h1, h2, h3, h4, h5, h6 {
 h1 {
     font-size: clamp(1.85rem, 3vw, 2.35rem);
 }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.4rem; }
 
 main h1::after {
     content: "";
@@ -91,8 +93,7 @@ main h1::after {
     background: linear-gradient(90deg, var(--ocre), var(--jaune), var(--lavande));
 }
 
-h2 { font-size: 1.8rem; }
-h3 { font-size: 1.4rem; }
+
 
 a {
     color: var(--lavande);
@@ -103,6 +104,8 @@ a:hover {
     color: var(--ocre);
     text-decoration: none;
 }
+
+
 
 
 /* Style du header */
@@ -214,6 +217,8 @@ header {
 }
 
 
+
+
 /* Style de la barre de navigation */
 .navbar {
     background-color: #ffffff;
@@ -260,6 +265,8 @@ header {
 .nav-links .menu-trigger:active {
     transform: translateY(0);
 }
+
+
 
 /* Gestion CSS pure des menus et sous-menus */
 .menu-radio {
@@ -362,6 +369,9 @@ header {
 }
 
 
+
+
+
 /* style du bas de la page */
 footer {
     background: linear-gradient(180deg, var(--texte) 0%, #1f1f1f 100%);
@@ -371,6 +381,8 @@ footer {
     font-weight: 600;
     letter-spacing: 0.03em;
 }
+
+
 
 
 /* Fiche produit : photo dans un cadre arrondi au format 4/3, sans déformation */
@@ -385,10 +397,6 @@ footer {
 
 /* au survol de la souris, les images grandissent un peu (105 %) */
 
-.fiche-miniature:hover {
-    transform: scale(1.05);
-}
-
 /* miniatures carrées sous la grande photo */
 .fiche-miniature {
     width: 64px;
@@ -399,6 +407,10 @@ footer {
     border-radius: 8px;
     cursor: pointer; /* main au survol : on voit qu'on peut cliquer */
     transition: transform 0.3s ease;
+}
+
+.fiche-miniature:hover {
+    transform: scale(1.05);
 }
 
 /* miniature de la photo affichée en grand */
@@ -442,3 +454,37 @@ footer {
 
 .fiche-fleche-gauche { left: 10px; }
 .fiche-fleche-droite { right: 10px; }
+
+
+
+
+/* produits associés (fiche produit) : carte cliquable, photo à gauche */
+.associe-carte {
+    color: var(--texte);
+    text-decoration: none;
+    border: 1px solid var(--gris-bordure);
+    border-radius: 14px;
+    transition: transform 0.3s ease;
+}
+
+.associe-carte:hover {
+    color: var(--texte);
+    text-decoration: none;
+    border-color: var(--ocre);
+    transform: translateY(-2px);
+}
+
+.associe-photo {
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0; /* la photo garde sa taille même si le nom est long */
+    object-fit: contain;
+    background-color: #ffffff;
+    border: 1px solid var(--gris-bordure);
+    border-radius: 8px;
+}
+
+.associe-nom {
+    font-size: 1rem;
+    font-family: var(--font-titres);
+}
