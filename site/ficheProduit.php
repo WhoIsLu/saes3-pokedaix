@@ -39,6 +39,17 @@ if (!isset($_GET['id'])) {
             }
         }
 
+        // Stock de la déclinaison choisie, donné par la procédure getStockDeclinaison
+        // stock est une variable qui reçoit le résultat (paramètre OUT de la procédure)
+        $requete = $pdo->prepare('CALL getStockDeclinaison(?, @stock)');
+        $requete->execute([$choisie['idDeclinaison']]);
+        $requete->closeCursor(); // termine le CALL pour pouvoir lancer la requête suivante
+        $stock = (int) $pdo->query('SELECT @stock')->fetchColumn();
+
+        // Quantité maximale qu'on peut ajouter : le stock, sans dépasser la limite par client
+        // 5 : même valeur que LIMITE_PAR_CLIENT dans include/panier.php (changer les deux ensemble)
+        $quantiteMax = min($stock, 5);
+
         // Les photos de la déclinaison choisie (recto / verso)
         $requete = $pdo->prepare('SELECT url FROM Photo WHERE idDeclinaison = ?');
         $requete->execute([$choisie['idDeclinaison']]);
@@ -53,7 +64,18 @@ if (!isset($_GET['id'])) {
         $moyenne = empty($avis) ? 0 : (int) round(array_sum(array_column($avis, 'note')) / count($avis));
 
         // 4 autres produits de la même catégorie
-        $requete = $pdo->prepare('SELECT idProduit, nomProduit FROM Produit WHERE idCategorie = ? AND idProduit <> ? LIMIT 4');
+        // + leur prix le plus bas et leur première photo (sous-requêtes : NULL s'il n'y en a pas)
+        $requete = $pdo->prepare(
+            'SELECT p.idProduit, p.nomProduit,
+                    (SELECT MIN(d.prix) FROM Declinaison d WHERE d.idProduit = p.idProduit) AS prixMin,
+                    (SELECT ph.url FROM Photo ph
+                     JOIN Declinaison d ON d.idDeclinaison = ph.idDeclinaison
+                     WHERE d.idProduit = p.idProduit
+                     ORDER BY ph.idPhoto LIMIT 1) AS photo
+             FROM Produit p
+             WHERE p.idCategorie = ? AND p.idProduit <> ?
+             LIMIT 4'
+        );
         $requete->execute([$produit['idCategorie'], $idProduit]);
         $associes = $requete->fetchAll(PDO::FETCH_ASSOC);
     }
@@ -129,7 +151,15 @@ if (!isset($_GET['id'])) {
                         <?php if ($produit['extension'] !== null) { ?><li>Extension : <?php echo htmlspecialchars($produit['extension']); ?></li><?php } ?>
                         <?php if ($produit['numeroCarte'] !== null) { ?><li>Numéro : <?php echo $produit['numeroCarte']; ?></li><?php } ?>
                         <?php if ($produit['rarete'] !== null) { ?><li>Rareté : <?php echo $produit['rarete']; ?></li><?php } ?>
-                        <li>Disponibilité : <?php echo ($choisie['stock'] > 0) ? 'en stock' : 'rupture de stock'; ?></li>
+                        <li>Disponibilité :
+                            <?php if ($stock === 0) { ?>
+                                <span class="text-danger">rupture de stock</span>
+                            <?php } elseif ($stock <= 3) { ?>
+                                <span class="text-warning">plus que <?php echo $stock; ?> exemplaire(s)</span>
+                            <?php } else { ?>
+                                <span class="text-success">en stock</span>
+                            <?php } ?>
+                        </li>
                     </ul>
 
                     <!-- Choix de la déclinaison : la page se recharge avec &decli=... -->
@@ -145,11 +175,22 @@ if (!isset($_GET['id'])) {
                         </select>
                     </form>
 
-                    <!-- Ajout au panier : on envoie la déclinaison et la quantité -->
-                    <form method="POST" action="panier.php" class="d-flex mt-2">
-                        <input type="hidden" name="idDeclinaison" value="<?php echo $choisie['idDeclinaison']; ?>">
-                        <input type="number" name="quantite" value="1" min="1" max="<?php echo $choisie['stock']; ?>" class="form-control w-25 mr-2">
-                        <button type="submit" class="btn btn-recherche flex-grow-1">Ajouter au panier</button>
+                    <!-- Message d'erreur laissé par ajoutPanier.php (stock insuffisant, limite...), affiché une seule fois -->
+                    <?php if (isset($_SESSION['erreurPanier'])) { ?>
+                        <div class="alert alert-danger mt-2"><?php echo htmlspecialchars($_SESSION['erreurPanier']); ?></div>
+                        <?php unset($_SESSION['erreurPanier']); ?>
+                    <?php } ?>
+
+                    <!-- Ajout au panier : on envoie le produit, la déclinaison et la quantité à ajoutPanier.php -->
+                    <form method="POST" action="ajoutPanier.php" class="d-flex mt-2">
+                        <input type="hidden" name="idProduit" value="<?php echo $idProduit; ?>">
+                        <input type="hidden" name="declinaison" value="<?php echo $choisie['idDeclinaison']; ?>">
+                        <!-- si le stock est à 0, le champ et le bouton sont désactivés -->
+                        <input type="number" name="quantite" value="1" min="1" max="<?php echo $quantiteMax; ?>" class="form-control w-25 mr-2"
+                               <?php if ($stock === 0) { echo 'disabled'; } ?>>
+                        <button type="submit" class="btn btn-recherche flex-grow-1" <?php if ($stock === 0) { echo 'disabled'; } ?>>
+                            <?php echo ($stock === 0) ? 'Indisponible' : 'Ajouter au panier'; ?>
+                        </button>
                     </form>
 
                     <p class="ml-0"><?php echo htmlspecialchars($produit['description']); ?></p>
@@ -166,10 +207,18 @@ if (!isset($_GET['id'])) {
             <div class="row">
                 <?php foreach ($associes as $associe) { ?>
                     <div class="col-md-3 mb-4">
-                        <div class="card p-3 h-100">
-                            <h5><?php echo htmlspecialchars($associe['nomProduit']); ?></h5>
-                            <a href="ficheProduit.php?id=<?php echo $associe['idProduit']; ?>">Voir le produit</a>
-                        </div>
+                        <!-- toute la carte est cliquable : photo à gauche, nom et prix à droite -->
+                        <a href="ficheProduit.php?id=<?php echo $associe['idProduit']; ?>" class="card associe-carte p-3 h-100 d-flex flex-row align-items-center">
+                            <?php if ($associe['photo'] !== null) { ?>
+                                <img src="<?php echo $associe['photo']; ?>" alt="photo du produit" class="associe-photo mr-3">
+                            <?php } ?>
+                            <div>
+                                <h5 class="associe-nom"><?php echo htmlspecialchars($associe['nomProduit']); ?></h5>
+                                <?php if ($associe['prixMin'] !== null) { ?>
+                                    <p class="h5 font-weight-bold m-0"><?php echo $associe['prixMin']; ?> €</p>
+                                <?php } ?>
+                            </div>
+                        </a>
                     </div>
                 <?php } ?>
             </div>
