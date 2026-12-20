@@ -79,10 +79,10 @@ Le suivi détaillé se fait dans le [Project Board](https://github.com/users/Who
 | Tâche | Responsable | État  | Livrable |
 | :--- | :--- | :--- | :--- |
 | Script de création (tables, clés, contraintes) | Anas | Terminé | [CreaBD.sql](bd/CreaBD.sql) - [trace](bd/trace_creation.txt) |
-| Jeu d'essai, insertions et requêtes de sélection | Théo | Terminé | [insertions.sql](bd/insertions.sql) - [selections.sql](bd/selections.sql) _ [traces](bd/trace_insertions.txt) |
+| Jeu d'essai, insertions et requêtes de sélection | Théo | Terminé | [insertions.sql](bd/insertions.sql) - [selections.sql](bd/selections.sql) - [trace insertions](bd/trace_insertions.txt) - [trace sélections](bd/trace_selections.txt) |
 | Procédure stockée n°1 + trigger de contrainte | Anas | Terminé | [procedures_triggers.sql](bd/procedures_triggers.sql) |
 | Procédure stockée n°2 + trigger de mise à jour | Lucie | Terminé | [procedures_triggers.sql](bd/procedures_triggers.sql) |
-| Regroupement des traces et dépôt du livrable procédures/triggers | Théo | Terminé | [Compte rendu procédures et triggers](bd/CompteRendu/Compte_Rendu_BD_Trigger-Procedures_S3.A.01%20%281%29.pdf) - [tests](bd/tests_procedure_triggers.sql) |
+| Regroupement des traces et dépôt du livrable procédures/triggers | Théo | Terminé | [Compte rendu procédures et triggers](bd/CompteRendu/Compte_Rendu_BD_Trigger-Procedures_S3.A.01%20%281%29.pdf) - [tests](bd/tests_procedure_triggers.sql) - [trace des tests](bd/trace_tests_procedure_trigger.txt) |
 
 **Site web**
 
@@ -91,11 +91,11 @@ Le suivi détaillé se fait dans le [Project Board](https://github.com/users/Who
 | US09 Créer un compte | Anas | Terminé | [inscription.php](site/inscription.php) |
 | US10 Se connecter et se déconnecter | Vincent | Terminé | [connexion.php](site/connexion.php) - [deconnexion.php](site/deconnexion.php) |
 | Sessions, cookies et droits selon le rôle | Vincent | Terminé | [auth.php](site/include/auth.php) - [Compte rendu inscription/connexion](site/CompteRendu/Compte_Rendu_InscriptionConnection_Web_S3.A.01.pdf) |
-| US11 Gérer mes adresses de livraison | Vincent | Terminé | — |
+| US11 Gérer mes adresses de livraison | Vincent | En cours (`adresses.php` absent du dépôt alors que [compte.php](site/compte.php) y renvoie) | — |
 | US01 Parcourir les catégories | Lucie | Terminé | [produits.php](site/produits.php) - [Compte rendu US prioritaires](site/CompteRendu/Compte_Rendu_USPrioritaires_Web_S3.A.01.pdf) |
 | US02 Rechercher un produit par mot-clé | Lucie | Terminé | [recherche.php](site/recherche.php) - [Compte rendu US prioritaires](site/CompteRendu/Compte_Rendu_USPrioritaires_Web_S3.A.01.pdf) |
 | US06 Consulter la fiche d'un produit | Théo | Terminé | [ficheProduit.php](site/ficheProduit.php) - [Compte rendu US prioritaires](site/CompteRendu/Compte_Rendu_USPrioritaires_Web_S3.A.01.pdf) |
-| US07 Voir qu'un produit est en rupture | Théo | Terminé | [ficheProduit.php](site/ficheProduit.php) - [Compte rendu US prioritaires](site/CompteRendu/Compte_Rendu_USPrioritaires_Web_S3.A.01.pdf) |
+| US07 Voir qu'un produit est en rupture | Théo | En cours (stock affiché ; badge « Rupture », bouton désactivé et « Me prévenir » à faire) | [ficheProduit.php](site/ficheProduit.php) - [Compte rendu US prioritaires](site/CompteRendu/Compte_Rendu_USPrioritaires_Web_S3.A.01.pdf) |
 | US16 Ajouter au panier avec la déclinaison | Anas | Terminé | [formAjoutPanier.php](site/include/formAjoutPanier.php) - [ajoutPanier.php](site/ajoutPanier.php) |
 | US17 Modifier les quantités du panier | Anas | Terminé | [panier.php](site/panier.php) |
 | Captures des traces et dépôt du livrable PHP | Théo | Terminé | [Compte rendu US prioritaires](site/CompteRendu/Compte_Rendu_USPrioritaires_Web_S3.A.01.pdf) |
@@ -105,7 +105,7 @@ Le suivi détaillé se fait dans le [Project Board](https://github.com/users/Who
 | Tâche | Responsable | État |
 | :--- | :--- | :--- |
 | ODJ de la sprint review, CR de réunion et analyse du sprint 2 | Théo | Terminé |
-| Release `v0.2` et bilan du sprint dans le README | Vincent | A faire |
+| Release `v0.2` et bilan du sprint dans le README | Vincent | À faire |
 
 ### Sprint 3 (14/12 → 10/01)
 
@@ -130,6 +130,47 @@ Créneaux de travail en autonomie sur la SAÉ, par semaine (jour, date et horair
 
 ---
 
+## Tests
+
+| Module | Tests | Traces / documents |
+| :--- | :--- | :--- |
+| Base de données | Création, insertions, sélections | [trace_creation.txt](bd/trace_creation.txt) - [trace_insertions.txt](bd/trace_insertions.txt) - [trace_selections.txt](bd/trace_selections.txt) |
+| Base de données | Procédures stockées et triggers | [tests_procedure_triggers.sql](bd/tests_procedure_triggers.sql) - [trace_tests_procedure_trigger.txt](bd/trace_tests_procedure_trigger.txt) |
+| Site web | Inscription, connexion, sessions et droits | [Compte rendu inscription/connexion](site/CompteRendu/Compte_Rendu_InscriptionConnection_Web_S3.A.01.pdf) |
+| Site web | US prioritaires (US01, US02, US06, US07, US16, US17) | [Compte rendu US prioritaires](site/CompteRendu/Compte_Rendu_USPrioritaires_Web_S3.A.01.pdf) |
+| Python / Java | Tests de la partie ordonnancement | [Documents_Tests_Python_S3.A.01.pdf](docs/sprint2/Documents_Tests_Python_S3.A.01.pdf) |
+| Recette | Cahier de recette | En cours, à déposer pour la livraison finale |
+
+---
+
+## Arborescence du dépôt
+
+```
+saes3-pokedaix/
+├── BackLog Produit.csv        Backlog produit
+├── README.md
+├── bd/                        Base de données (MariaDB)
+│   ├── CreaBD.sql, pokedaix_creation.sql
+│   ├── insertions.sql, selections.sql
+│   ├── procedures_triggers.sql, tests_procedure_triggers.sql
+│   ├── trace_*.txt            Traces d'exécution
+│   └── CompteRendu/           CR création BD, CR procédures et triggers
+├── docs/
+│   ├── diagrammes/            Cas d'utilisation, classes métier, séquences, navigation
+│   └── sprint2/               CR web n°2, CR création BD, documentation technique, tests Python
+├── maquettes/
+├── site/                      Site web PHP 8 / PDO
+│   ├── index.php, produits.php, recherche.php, ficheProduit.php
+│   ├── inscription.php, connexion.php, deconnexion.php, compte.php
+│   ├── panier.php, ajoutPanier.php
+│   ├── include/               auth, connexion PDO, head, header, menu, footer, panier
+│   ├── css/, images/, Capture-ecran/
+│   └── CompteRendu/           CR conception web, CR inscription/connexion, CR US prioritaires
+└── Projet/                    Partie Java (JavaFX) : ordonnancement
+```
+
+---
+
 ## Livrables et jalons officiels
 
 | Date | Livrable | Lien |
@@ -140,6 +181,7 @@ Créneaux de travail en autonomie sur la SAÉ, par semaine (jour, date et horair
 | 06/12/2026 | BD : script de création + insertions | [CreaBD.sql](bd/CreaBD.sql) - [insertions.sql](bd/insertions.sql) - [selections.sql](bd/selections.sql) |
 | 06/12/2026 | PHP : authentification, sessions, mots de passe chiffrés | [Compte rendu inscription/connexion](site/CompteRendu/Compte_Rendu_InscriptionConnection_Web_S3.A.01.pdf) |
 | 13/12/2026 | BD : procédures stockées et triggers | [Compte rendu procédures et triggers](bd/CompteRendu/Compte_Rendu_BD_Trigger-Procedures_S3.A.01%20%281%29.pdf) |
+| 23/12/2026 | PHP : pages des US prioritaires (catalogue, recherche, fiche produit, panier), dépôt sur WebEtude | [Compte rendu US prioritaires](site/CompteRendu/Compte_Rendu_USPrioritaires_Web_S3.A.01.pdf) |
 | 15/01/2027 | Livraison finale (site + BD, cahier de recette, documentations) | - |
 
 ---
