@@ -217,6 +217,19 @@ header {
 }
 
 
+/* bouton "Me prévenir" (rupture de stock) : orange, rouge au survol */
+.btn-prevenir {
+    background-color: var(--ocre);
+    color: #ffffff;
+}
+
+.btn-prevenir:hover {
+    background-color: var(--rouge);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(192, 57, 43, 0.4);
+}
+
+
 
 
 /* Style de la barre de navigation */
