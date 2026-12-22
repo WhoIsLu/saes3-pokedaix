@@ -141,6 +141,13 @@ if (!isset($_GET['id'])) {
                     <h2><?php echo htmlspecialchars($produit['nomProduit']); ?></h2>
                     <p class="h3 font-weight-bold m-0"><?php echo $choisie['prix']; ?> €</p>
                     <span class="badge badge-info"><?php echo htmlspecialchars($produit['nomCategorie']); ?></span>
+                    <?php if ($stock === 0) { ?>
+                        <span class="badge badge-danger">Rupture de stock</span>
+                    <?php } elseif ($stock <= 3) { ?>
+                        <span class="badge badge-warning">Plus que <?php echo $stock; ?> exemplaire(s)</span>
+                    <?php } else { ?>
+                        <span class="badge badge-success">En stock</span>
+                    <?php } ?>
 
                     <!-- étoiles : str_repeat répète le caractère, ★ pleines puis ☆ vides jusqu'à 5 -->
                     <div class="text-warning"><?php echo str_repeat('★', $moyenne) . str_repeat('☆', 5 - $moyenne); ?> <small class="text-muted">(<?php echo count($avis); ?> avis)</small></div>
@@ -151,15 +158,6 @@ if (!isset($_GET['id'])) {
                         <?php if ($produit['extension'] !== null) { ?><li>Extension : <?php echo htmlspecialchars($produit['extension']); ?></li><?php } ?>
                         <?php if ($produit['numeroCarte'] !== null) { ?><li>Numéro : <?php echo $produit['numeroCarte']; ?></li><?php } ?>
                         <?php if ($produit['rarete'] !== null) { ?><li>Rareté : <?php echo $produit['rarete']; ?></li><?php } ?>
-                        <li>Disponibilité :
-                            <?php if ($stock === 0) { ?>
-                                <span class="text-danger">rupture de stock</span>
-                            <?php } elseif ($stock <= 3) { ?>
-                                <span class="text-warning">plus que <?php echo $stock; ?> exemplaire(s)</span>
-                            <?php } else { ?>
-                                <span class="text-success">en stock</span>
-                            <?php } ?>
-                        </li>
                     </ul>
 
                     <!-- Choix de la déclinaison : la page se recharge avec &decli=... -->
@@ -181,17 +179,22 @@ if (!isset($_GET['id'])) {
                         <?php unset($_SESSION['erreurPanier']); ?>
                     <?php } ?>
 
-                    <!-- Ajout au panier : on envoie le produit, la déclinaison et la quantité à ajoutPanier.php -->
-                    <form method="POST" action="ajoutPanier.php" class="d-flex mt-2">
-                        <input type="hidden" name="idProduit" value="<?php echo $idProduit; ?>">
-                        <input type="hidden" name="declinaison" value="<?php echo $choisie['idDeclinaison']; ?>">
-                        <!-- si le stock est à 0, le champ et le bouton sont désactivés -->
-                        <input type="number" name="quantite" value="1" min="1" max="<?php echo $quantiteMax; ?>" class="form-control w-25 mr-2"
-                               <?php if ($stock === 0) { echo 'disabled'; } ?>>
-                        <button type="submit" class="btn btn-recherche flex-grow-1" <?php if ($stock === 0) { echo 'disabled'; } ?>>
-                            <?php echo ($stock === 0) ? 'Indisponible' : 'Ajouter au panier'; ?>
+                    <?php if ($stock === 0) { ?>
+                        <!-- Rupture de stock : bouton "Me prévenir", le message s'affiche en dessous au clic -->
+                        <button type="button" class="btn btn-recherche btn-prevenir w-100 mt-2"
+                                onclick="document.getElementById('messagePrevenir').classList.remove('d-none')">
+                            Me prévenir
                         </button>
-                    </form>
+                        <p id="messagePrevenir" class="d-none text-success small mt-2 ml-0">Vous serez prévenu dès le retour en stock</p>
+                    <?php } else { ?>
+                        <!-- Ajout au panier : on envoie le produit, la déclinaison et la quantité à ajoutPanier.php -->
+                        <form method="POST" action="ajoutPanier.php" class="d-flex mt-2">
+                            <input type="hidden" name="idProduit" value="<?php echo $idProduit; ?>">
+                            <input type="hidden" name="declinaison" value="<?php echo $choisie['idDeclinaison']; ?>">
+                            <input type="number" name="quantite" value="1" min="1" max="<?php echo $quantiteMax; ?>" class="form-control w-25 mr-2">
+                            <button type="submit" class="btn btn-recherche flex-grow-1">Ajouter au panier</button>
+                        </form>
+                    <?php } ?>
 
                     <p class="ml-0"><?php echo htmlspecialchars($produit['description']); ?></p>
                 </div>
