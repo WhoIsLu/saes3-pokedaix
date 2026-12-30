@@ -93,7 +93,10 @@ if (!isset($_GET['id'])) {
             <h1>Produit introuvable</h1>
             <p><?php echo $erreur; ?></p>
         <?php } else { ?>
-
+            <!-- bouton retour : on revient à la page de la catégorie -->
+             <a href="produits.php?categorie=<?php echo $produit['idCategorie']; ?>" class="btn btn-outline-secondary mb-3">
+                ‹ Retour à <?php echo htmlspecialchars($produit['nomCategorie']); ?>
+            </a>
             <div class="row">
                 <!-- Colonne gauche : galerie photo (la grande photo + les miniatures) -->
                 <div class="col-md-6 mb-4">

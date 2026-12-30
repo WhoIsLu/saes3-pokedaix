@@ -30,7 +30,7 @@ if (estClient()) {
         <?php if (estClient()): ?>
             <p>Identifiant : <?= htmlspecialchars($u['email']) ?></p>
             <p>Points de fidélité : <?= (int) $u['pointsFidelite'] ?></p>
-            <p>Commandes passées : <?= $nbCommandes ?></p>
+            <p>Commandes passées : <?= $nbCommandes ?> · <a href="commandes.php">Voir mes commandes</a></p>            
             <p><a href="adresses.php">Gérer mes adresses de livraison</a></p>
         <?php else: ?>
             <p>Rôle : <?= htmlspecialchars($u['role']) ?></p>

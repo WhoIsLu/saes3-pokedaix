@@ -51,7 +51,7 @@ $regroupements = $pdo->query(
         <div class="submenu-wrapper">
             <div class="submenu-content submenu-1">
                 <?php foreach ($licences as $licence): ?>
-                    <a href="produits.php?licence=<?= (int) $licence['idLicence'] ?>"><?= htmlspecialchars($licence['nomLicence']) ?></a>
+                    <a href="licence.php?licence=<?= (int) $licence['idLicence'] ?>"><?= htmlspecialchars($licence['nomLicence']) ?></a>
                 <?php endforeach; ?>
             </div>
             <div class="submenu-content submenu-2">
@@ -61,7 +61,7 @@ $regroupements = $pdo->query(
             </div>
             <div class="submenu-content submenu-3">
                 <?php foreach ($regroupements as $regroupement): ?>
-                    <a href="produits.php?regroupement=<?= (int) $regroupement['idRegroupement'] ?>"><?= htmlspecialchars($regroupement['nomRegroupement']) ?></a>
+                    <a href="regroupement.php?regroupement=<?= (int) $regroupement['idRegroupement'] ?>"><?= htmlspecialchars($regroupement['nomRegroupement']) ?></a>
                 <?php endforeach; ?>
             </div>
             <div class="submenu-content submenu-4">
